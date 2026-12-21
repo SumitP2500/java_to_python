@@ -184,6 +184,13 @@ Sample data (`SAMPLE` in `day30_tasks.py`): `(1, Asha, 120.0, PAID)`, `(2, Ravi,
 8. **Average + quality gate** — `average_for("Asha")` and `average_for("Zed")`; then make all checks green.
    Expected: `82.75 None`; `pytest` reports `11 passed`; `ruff check --select E,F --ignore E501 day_30_final_refactor` says `All checks passed!`; `mypy --strict` says `Success: no issues found in 1 source file`.
 
+## Notes
+
+- Install first: `pip install pytest ruff mypy`.
+- `test_day30.py` **fails until your port is correct**; target is `11 passed`.
+- Use `ruff check --select E,F --ignore E501 ...` because the stub's TODO comments are longer than 88 columns.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

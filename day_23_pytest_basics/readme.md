@@ -124,6 +124,13 @@ Each task: (a) print the value in `day23_tasks.py`, (b) write the matching test 
 8. **tmp_path** — save a cart (pen 2.5 x2, then book 10) to `tmp_path / "cart.csv"` and read the lines back.
    Expected: `pen,2.5,2` and `book,10.0,1`.
 
+## Notes
+
+- Install pytest first: `pip install pytest`; then run `pytest day_23_pytest_basics -v`.
+- `test_day23.py` contains placeholder tests that **fail on purpose** until you complete them. Target: `17 passed` (hand-counted).
+- `day23_tasks.py` needs no pytest; it only prints what each test should assert.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

@@ -111,6 +111,11 @@ Use the provided `make_logger(name, stream, fmt, level)` and `show(stream)` help
 8. **Context adapter** — format `%(req)s %(levelname)s %(message)s`; adapter with `req=r-42` logs `info("start")`, `warning("slow")`; adapter with `req=r-43` logs `info("start")`.
    Expected: `r-42 INFO start`, `r-42 WARNING slow`, `r-43 INFO start`.
 
+## Notes
+
+- Expected outputs use `StringIO` handlers and formats without timestamps, so they are stable.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

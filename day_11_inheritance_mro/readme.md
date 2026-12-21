@@ -156,6 +156,10 @@ total = sum(e.pay() for e in staff)      # each call dispatches to the right ove
 8. **Payroll polymorphism** — `Employee(name, base)` with `pay()` → `base`. `Manager(Employee)` adds `bonus`, `pay()` = `super().pay() + bonus`. `Intern(Employee)`: `pay()` = `super().pay() * 0.5`. Staff: `Employee("A",1000)`, `Manager("B",2000,500)`, `Intern("C",800)`. Print the list of pays and the total.
    Expected: `[1000, 2500, 400.0]`, `3900.0`.
 
+## Notes
+
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

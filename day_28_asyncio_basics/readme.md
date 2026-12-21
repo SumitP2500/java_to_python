@@ -158,6 +158,12 @@ x = await q.get()                # suspends only this task
 8. **Queue pipeline** — one producer puts `1..5` then two `None` sentinels; two consumers square each item (after `sleep(0.01)`) into a shared list; `gather` all three; print the sorted list.
    Expected: `[1, 4, 9, 16, 25]`.
 
+## Notes
+
+- `asyncio.TaskGroup` is **3.11+**; stubs use `gather` / `create_task`, which work on 3.10.
+- Timing is checked as a property, not exact seconds.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

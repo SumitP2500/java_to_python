@@ -151,6 +151,10 @@ next(names)                        # pulls only as many lines as needed
    `read INFO start`, `read ERROR disk`, `first: DISK`, `read INFO ok`, `read ERROR net`, `rest: ['NET']`
    (items flow one at a time through all stages; nothing is read ahead).
 
+## Notes
+
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

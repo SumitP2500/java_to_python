@@ -118,6 +118,11 @@ def give_bonus(employees):
 8. **deepcopy internals + tuple trap** — (a) deepcopy a dict that contains itself in a list: print `c["children"][0] is c, c is node`; (b) deepcopy `{"x": shared, "y": shared}`: print `dd["x"] is dd["y"], dd["x"] is shared`; (c) `t = ([1], 2); t[0] += [5]` inside `try/except TypeError`: print the error and `t`.
    Expected: `True False`, `True False`, `'tuple' object does not support item assignment ([1, 5], 2)`.
 
+## Notes
+
+- Tasks 5-7 ship with the bug in place on purpose; fix them. The 'before fix' outputs were reasoned, not run.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

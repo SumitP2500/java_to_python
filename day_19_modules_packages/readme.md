@@ -144,6 +144,12 @@ def format_price(d):
    TOTAL = $20.00
    ```
 
+## Notes
+
+- Run the package from inside this day's folder (`cd day_19_modules_packages`, then `python -m shop`) so `shop` is importable.
+- `python -m shop` was not run against a finished solution; compare with the expected output in the tasks.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

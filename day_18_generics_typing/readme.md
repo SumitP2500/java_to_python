@@ -154,6 +154,12 @@ class Repository(Generic[K, V]):
 8. **`LruCache[K, V]`** — capacity 2, backed by `OrderedDict` (`move_to_end`, `popitem(last=False)`). `put("a",1)`, `put("b",2)`, print `get("a")`; `put("c",3)` evicts `"b"`; print `get("b")` and `keys()`.
    Expected: `1`, then `None ['a', 'c']`.
 
+## Notes
+
+- `def fn[T](...)` and `class Box[T]` (PEP 695) need **Python 3.12+**; they appear in snippets only.
+- Task stubs use `TypeVar` / `Generic`, which work on 3.10.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

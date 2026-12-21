@@ -152,6 +152,12 @@ out = [l for l in lines
    codes: 0 0 0 1
    ```
 
+## Notes
+
+- Errors from argparse and the tool go to **stderr**, so they can appear in between the stdout lines shown as expected.
+- Pass an explicit argv list to `parse_args([...])` to test without a real command line.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

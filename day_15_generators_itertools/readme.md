@@ -126,6 +126,12 @@ list(pairwise([1, 4, 9, 16]))                # [(1, 4), (4, 9), (9, 16)]
 8. **Batches and windows** — Write `batched(iterable, n)` with `islice` (yield tuples; last one may be short). Print `list(batched(range(7), 3))`. Then take `pairwise([1, 4, 9, 16])`, print it as a list, and print the list of differences `b - a`.
    Expected: `[(0, 1, 2), (3, 4, 5), (6,)]`, `[(1, 4), (4, 9), (9, 16)]`, `[3, 5, 7]`.
 
+## Notes
+
+- `itertools.batched` is **3.12+**; the task writes it by hand with `islice`.
+- `itertools.pairwise` needs **3.10+**.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

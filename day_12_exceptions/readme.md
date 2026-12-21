@@ -169,6 +169,11 @@ for i in range(1, attempts + 1):
 8. **Retry** — `retry(fn, attempts)` calls `fn()` up to `attempts` times, catching `RuntimeError`; returns the first success; re-raises on the last failure. `flaky()` (counts calls in a global/closure) raises `RuntimeError` on calls 1-2 and returns `"ok"` on call 3. Print `retry(flaky, 3)` and the call count. Then `retry(always_fail, 2)` (counts calls, always raises `RuntimeError`): catch it and print `gave up after <calls>`.
    Expected: `ok 3`, `gave up after 2`.
 
+## Notes
+
+- `ExceptionGroup` / `except*` are **3.11+** and only mentioned for reference; no task needs them.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

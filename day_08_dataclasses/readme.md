@@ -143,6 +143,10 @@ json.dumps(asdict(Person("Asha", Address("Pune", "411001"))))   # recurses into 
    Expected: `Person(name='Asha', address=Address(city='Pune', zip='411001'))`, then
    `{'name': 'Asha', 'address': {'city': 'Pune', 'zip': '411001'}, 'password': 'secret'}` (`repr=False` hides it from `print` only, not from `asdict`).
 
+## Notes
+
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

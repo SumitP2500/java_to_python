@@ -97,6 +97,10 @@ cheapest = heapq.nsmallest(3, items, key=attrgetter("price"))
 8. **Top-k stream + merge** — keep a size-3 min-heap over `[5, 1, 9, 3, 7, 8, 2]`; after each item once it holds 3, record `heap[0]`. Then `heapq.merge` three sorted lists `[1,4,7] [2,5,8] [3,6,9]`.
    Expected: `[1, 3, 5, 7, 7]`, final heap descending `[9, 8, 7]`, merge `[1, 2, 3, 4, 5, 6, 7, 8, 9]`.
 
+## Notes
+
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

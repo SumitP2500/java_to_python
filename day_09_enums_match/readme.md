@@ -178,6 +178,12 @@ match s:
 8. **Class patterns + guard** — dataclasses `Circle(r)` and `Rect(w, h)`. `describe(shape)`: `Circle(r=0)` → `point`; circle → `circle <3.14159*r*r>`; `Rect` with `w == h` → `square <w*h>`; other `Rect` → `rect <w*h>`; anything else → `unknown`. Print for `Circle(0)`, `Circle(1)`, `Rect(2,3)`, `Rect(4,4)`, `"abc"` (one per line).
    Expected: `point`, `circle 3.14159`, `rect 6`, `square 16`, `unknown`.
 
+## Notes
+
+- `match`/`case` needs **Python 3.10+**.
+- `StrEnum` is **3.11+**. On 3.10 use `class Color(str, Enum)` instead.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

@@ -153,6 +153,10 @@ class Audited(Repository):
 8. **Repository + decorator** — `Repository(ABC)` with abstract `save(k, v)`, `get(k)` and concrete `get_or_default(k, default)` (catches `KeyError`). `InMemoryRepo` uses a dict. `AuditedRepo(inner)` is also a `Repository`; it logs `"save <k>"` / `"get <k>"` into `self.log` and delegates. With `r = AuditedRepo(InMemoryRepo())`: `r.save("a", 1)`; print `r.get("a")`, `r.get_or_default("z", 0)`, `r.log`. Finally, a subclass that implements only `save` — catch its instantiation and print `TypeError`.
    Expected: `1 0 ['save a', 'get a', 'get z']`, then `TypeError`.
 
+## Notes
+
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

@@ -123,6 +123,11 @@ def __exit__(self, exc_type, exc, tb):
 8. **Capture stdout** — `capture()` is a `@contextmanager` that swaps `sys.stdout` for an `io.StringIO`, yields the buffer, and restores `sys.stdout` in a `finally`. Inside it print `hi` and `there`; after the block print `repr(buf.getvalue())`.
    Expected: `'hi\nthere\n'` (nothing else appears while capturing).
 
+## Notes
+
+- Task 5 prints a timing *property* (`elapsed >= 0.1: True`), not the exact elapsed time.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

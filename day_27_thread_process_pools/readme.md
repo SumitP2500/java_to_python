@@ -129,6 +129,12 @@ if __name__ == "__main__":        # REQUIRED on Windows
 8. **Threads vs processes** — write `parallel_map(fn, items, kind, workers)`; count primes below 10000 in 4 chunks `(0,2500) (2500,5000) (5000,7500) (7500,10000)` with both `"thread"` and `"process"`.
    Expected: `[367, 302, 281, 279] [367, 302, 281, 279] 1229 True`. (Timing is not asserted — threads won't speed up CPU work.)
 
+## Notes
+
+- On Windows `ProcessPoolExecutor` needs the `if __name__ == "__main__":` guard and top-level (picklable) functions.
+- Timing is checked as a property (e.g. threaded faster than half of sequential), never as exact seconds.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

@@ -114,6 +114,13 @@ strict = true
 8. **Earlier days + config** — run `ruff check --select E,F --statistics day_01_conditions_loops day_05_functions_args`, then `ruff check --select E,F --statistics .` and `mypy day_05_functions_args/day05_tasks.py`. Then create a root `pyproject.toml` with the config snippet above and re-run `ruff check .` (no `--select` needed).
    Expected: `--statistics` prints a count per rule code (typically `E501` line-too-long, `E703` useless-semicolon, `F401`) and `Found N errors.` (N depends on your code); mypy on `day05_tasks.py` prints `Success: no issues found in 1 source file`.
 
+## Notes
+
+- Install the tools first: `pip install ruff mypy`.
+- Always pass `--select E,F`: ruff's default rule set changes between versions (verified with ruff 0.17.8 and mypy 2.5.0).
+- Task 8 counts depend on how your earlier days' files look, so only the shape of the output is given.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

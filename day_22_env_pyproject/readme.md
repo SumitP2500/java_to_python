@@ -136,6 +136,12 @@ name, spec = re.match(r"^([A-Za-z0-9._-]+)\s*(.*)$", "requests>=2.31,<3").groups
 
 Command practice (no expected output): create `.venv`, activate it, `python -m pip install -e .` once the template is complete, `python -m pip freeze`, `deactivate`; optionally repeat with `uv`.
 
+## Notes
+
+- Tasks 2 and 8 print different values depending on whether a virtual environment is active (`sys.prefix != sys.base_prefix` only inside a venv).
+- Stubs never run `pip` or use the network; the command practice is for you to run in the terminal.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

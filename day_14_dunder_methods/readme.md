@@ -132,6 +132,10 @@ triple(4)                            # 12; callable(triple) is True
 8. **Full value class** — `Frac(n, d=1)` normalised with `math.gcd`. Implement `+`, `==`, `<`, `__hash__`, `__repr__` (`Frac(5, 6)`), `__str__` (`5/6`). Print `Frac(1, 2) + Frac(1, 3)` (str), its repr, `Frac(2, 4) == Frac(1, 2)`, `len({Frac(2, 4), Frac(1, 2)})`; then `sorted([Frac(1, 2), Frac(1, 3), Frac(3, 4)])`.
    Expected: `5/6 Frac(5, 6) True 1`, then `[Frac(1, 3), Frac(1, 2), Frac(3, 4)]`.
 
+## Notes
+
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

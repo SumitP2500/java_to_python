@@ -137,6 +137,12 @@ with open("config.toml", "rb") as fh:     # note: binary mode for load()
 8. **Config loader** — `load_config(path)` dispatches on suffix (`.json` -> json, `.toml` -> `tomllib` imported inside the branch, else `ValueError`). Load `{"app": {"name": "demo", "retries": 3}}` from JSON; print `name` and `app.get("timeout", 30)`; then try a `.yaml` file; optionally try TOML.
    Expected: `demo 30`, `unsupported config type: .yaml`, then `toml: demo` (3.11+) or `toml: skipped (needs 3.11+)`.
 
+## Notes
+
+- `tomllib` is **3.11+**. On 3.10 task 8 prints `toml: skipped (needs 3.11+)`; on 3.11+ it prints `toml: demo`.
+- Tasks use temporary directories, so nothing outside this folder is touched.
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell

@@ -149,6 +149,10 @@ def add(a, b): return a + b
 8. **Command registry** — `register(name)` stores the function in `registry` and returns it unchanged. Register `"add"` (`a + b`) and `"mul"` (`a * b`). `dispatch(name, *args)` calls the stored function or raises `KeyError(f"unknown command: {name}")`. Print `dispatch("add", 2, 3)`, `dispatch("mul", 2, 3)`, `sorted(registry)` on one line; then catch the error for `dispatch("pow", 2, 3)` and print `e.args[0]`.
    Expected: `5 6 ['add', 'mul']`, then `unknown command: pow`.
 
+## Notes
+
+- Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
 ## Run
 
 ```powershell
