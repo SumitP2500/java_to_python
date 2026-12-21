@@ -214,3 +214,597 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - Compare with `==` (value), not reference
 - `"5" + 5` raises `TypeError` → use f-string or `str()`
 - No `char` type: a char is a 1-length string; iterate with `for ch in s`
+
+---
+
+## Day 08 — Dataclasses
+
+**Basics (Java POJO / record)**
+- `@dataclass` generates `__init__`, `__repr__`, `__eq__` from annotated fields
+- `==` compares field values; `is` compares identity
+- Fields with defaults must come after fields without
+
+**Options**
+- `frozen=True` → immutable + hashable (like a record)
+- `order=True` → `<`, `>` compare fields in declared order (`Comparable`)
+- `field(default_factory=list)` for list/dict/set fields
+- `field(init=False)`, `field(repr=False)` to hide a field from `__init__` / `print`
+
+**Helpers**
+- `__post_init__` runs after `__init__` → validation / derived fields
+- `replace(obj, x=5)` → copy with changes (`withX`)
+- `asdict(obj)` → nested dict, ready for `json.dumps`
+
+**Java watch-outs**
+- `items: list = []` raises `ValueError` — use `default_factory`
+- Type hints are NOT enforced: `Point("a", "b")` works
+- `eq=True` without `frozen=True` → unhashable (no set/dict-key use)
+- Not immutable by default (unlike Java `record`)
+
+
+---
+
+## Day 09 — Enums & match
+
+**Enum**
+- `class Color(Enum): RED = 1` → `Color.RED.name`, `.value`
+- By name `Color["RED"]`, by value `Color(1)` (`ValueError` if missing)
+- Iterate: `list(Color)` (Java `values()`); no `ordinal()`
+- Fields: define `__init__` and use tuple values; methods work like Java enum methods
+
+**match / case (3.10+)**
+- Replaces `switch`: no fall-through, `case _:` = `default`, `case 1 | 2:` = multiple labels
+- Sequence: `case ["go", d]`, `case ["pick", *rest]`
+- Class: `case Circle(r)` / `case Circle(r=0)` (dataclass supports positional)
+- Guard: `case Rect(w, h) if w == h:`
+
+**Java watch-outs**
+- Bare name in `case` **captures**, never compares: write `case Color.RED:` not `case RED:`
+- Function as enum value becomes a method, not a member
+- `StrEnum` needs 3.11+; on 3.10 use `class C(str, Enum)`
+- `match` is statement-level (not an expression) — use `return` inside cases
+
+
+---
+
+## Day 10 — Protocols & ABCs
+
+**Duck typing**
+- No `implements`: if the object has the method, you can call it
+- Errors show up at call time (`AttributeError`), not compile time
+
+**ABC (Java `abstract class`)**
+- `class Shape(ABC)` + `@abstractmethod`; concrete methods allowed
+- Abstract property: `@property` then `@abstractmethod`
+- `Shape()` → `TypeError` at instantiation if any abstract method is left
+
+**Protocol (Java `interface`, structural)**
+- `class Greeter(Protocol): def greet(self) -> str: ...`
+- Classes qualify by shape, no inheritance; checked only by mypy/pyright
+- `@runtime_checkable` enables `isinstance(x, Greeter)`
+
+**Which one?**
+- Own the class hierarchy + shared logic → ABC
+- Describe "anything with these methods" (incl. 3rd-party classes) → Protocol
+
+**Java watch-outs**
+- Nothing is enforced at class definition — only at instantiation (ABC) or by a type checker (Protocol)
+- Runtime `isinstance` on a Protocol checks method names only, not signatures
+- No `interface` keyword; multiple ABCs can be inherited
+
+
+---
+
+## Day 11 — Inheritance & MRO
+
+**Single inheritance (Java `extends`)**
+- `class Dog(Animal):`; override by redefining — no `@Override`, every method is virtual
+- `super().__init__(name)` must be called explicitly
+- `isinstance(x, C)`, `issubclass(A, B)`, `type(x)` (Java `getClass()`)
+
+**Multiple inheritance & MRO**
+- `class D(B, C)`; lookup order = `D.__mro__` (C3: children first, base order kept)
+- `super()` = next class in the instance's MRO, not "the parent"
+- Diamond: `super()` in `B` can call `C`
+
+**Mixins**
+- Small classes adding behaviour (`JsonMixin`); list mixins first, real base last
+- Use `**kwargs` + `super().__init__(**kw)` so constructors chain cooperatively
+
+**Java watch-outs**
+- Parent constructor is NOT auto-called
+- No `final` / `private` enforcement: `_x` = convention, `__x` = name-mangled
+- Prefer composition when the mixin needs lots of shared state
+
+
+---
+
+## Day 12 — Exceptions
+
+**try / except (Java try / catch)**
+- `try: ... except ValueError as e: ...`; multiple types: `except (A, B):`
+- `else:` runs only if no exception; `finally:` always runs
+- First matching `except` wins → specific before general
+- `raise X("msg")`; bare `raise` inside `except` re-raises
+
+**Custom exceptions**
+- `class MyError(Exception): pass`; add fields via `__init__` + `super().__init__(msg)`
+- Message: `str(e)`; chain with `raise New(...) from e` → `err.__cause__`
+
+**Context managers (try-with-resources)**
+- `with open(p) as f:` closes automatically
+- Own class: `__enter__` / `__exit__` (return `True` to suppress)
+- Shortcut: `@contextmanager` + `yield` inside `try/finally`
+
+**Java watch-outs**
+- No checked exceptions, no `throws`
+- Never bare `except:`; catch `Exception` at most, and don't `pass` silently
+- Prefer EAFP (try it, catch) over check-first
+- Common mapping: `NumberFormatException` → `ValueError`, `ArithmeticException` → `ZeroDivisionError`, `NPE` → `AttributeError`/`TypeError`
+
+
+---
+
+## Day 13 — Context Managers
+
+**`with` (Java try-with-resources)**
+- `with open("a.txt") as f:` → file closed on exit, even on exception
+- Several items: `with a() as x, b() as y:` → closed in reverse order
+- `ExitStack` for a dynamic number of resources
+
+**Writing your own**
+- Class: `__enter__` (value bound by `as`) and `__exit__(exc_type, exc, tb)`
+- `__exit__` returns `True` → exception swallowed; `False`/`None` → re-raised
+- Generator: `@contextmanager`, code before `yield` = enter, after = exit
+- `contextlib.suppress(X)` replaces an empty `catch`
+
+**Java watch-outs**
+- In `@contextmanager`, wrap `yield` in `try/finally` or cleanup is skipped on error
+- No `AutoCloseable` interface needed — any object with the two dunders works
+- Forgetting `return False`-style intent: returning `True` by accident hides bugs
+
+
+---
+
+## Day 14 — Dunder Methods
+
+**Printing & identity**
+- `__str__` (user-facing) vs `__repr__` (debug; shown in lists)
+- `__eq__` ↔ `equals`; `__hash__` ↔ `hashCode` — define both together
+- Default `==` is identity unless you define `__eq__`
+
+**Container & callable protocols**
+- `__len__`, `__getitem__` → `len(x)`, `x[i]`, slicing, `in`, iteration
+- `__call__` → object used like a function; `callable(x)`
+- `__bool__` → truthiness (else `__len__`, else always True)
+
+**Operators**
+- `__add__`, `__mul__`, `__radd__` (for `sum()` / `3 * v`); no operator overloading in Java
+- `__lt__` + `@total_ordering` ↔ `Comparable`
+- Return `NotImplemented` for unsupported operand types
+
+**Java watch-outs**
+- Only `__eq__` defined → class becomes unhashable (`__hash__ = None`)
+- Equal objects must hash equal, same as Java contract
+- Don't call dunders directly; use `str(x)`, `len(x)`, `x + y`
+
+
+---
+
+## Day 15 — Generator Expressions & itertools
+
+**Generator expressions**
+- `(n * n for n in it)` → lazy, single-use; `[...]` builds the full list
+- Pass straight to `sum`, `max`, `any`, `all`, `"".join`
+- Like a Java `Stream`: nothing runs until consumed
+
+**itertools toolbox**
+- Infinite: `count(start, step)`, `cycle`, `repeat`; cap with `islice(it, n)` / `takewhile`
+- Combine: `chain`, `zip`, `product`, `combinations`, `permutations`
+- Running: `accumulate(it, func, initial=)`; windows: `pairwise` (3.10+)
+- `groupby(sorted(data, key=f), key=f)` ↔ `groupingBy`
+
+**Java watch-outs**
+- `groupby` groups only consecutive keys → sort first
+- Each group is a lazy view; `list(grp)` before moving on
+- Iterators are exhausted after one pass (Streams throw; Python silently gives empty)
+- `itertools.batched` is 3.12+; write it with `islice` on older versions
+
+
+---
+
+## Day 16 — `yield` & Iterators
+
+**Iterator protocol (Java `Iterable`/`Iterator`)**
+- `__iter__` returns the iterator; `__next__` returns next item or raises `StopIteration`
+- `for` loop = call `iter()` once, then `next()` until `StopIteration`
+- `next(it, default)` avoids the exception
+
+**Generators**
+- Function with `yield` → returns a generator; body runs only on `next()`
+- Local variables = the iterator state (no fields, no `hasNext`)
+- `yield from sub` delegates to another iterable (recursion, chaining)
+- `g.send(v)` pushes a value in; prime with `next(g)` first
+- Infinite generators are fine; cap with `islice`
+
+**Java watch-outs**
+- Generators are single-use: second `list(g)` gives `[]`, no error
+- A generator does nothing until consumed — errors inside appear late
+- `return x` in a generator ends it; `x` is not delivered to a `for` loop
+- Iterating a class needs `__iter__`; making it return `self` makes it one-shot
+
+
+---
+
+## Day 17 — Decorators
+
+**Basics**
+- `@d` above `def f` ≡ `f = d(f)`; a decorator is just a function taking and returning a function
+- Wrapper signature: `def wrapper(*args, **kwargs)` and `return f(*args, **kwargs)`
+- Always `@functools.wraps(f)` → keeps `__name__`, `__doc__`
+
+**Variants**
+- With arguments: `@retry(3)` ≡ `f = retry(3)(f)` → 3 nested functions
+- Stacked: `@a` over `@b` ≡ `a(b(f))`; bottom decorator wraps first
+- Registry style: store `f` in a dict and return it unchanged
+- Built-ins: `functools.lru_cache`, `staticmethod`, `property`
+
+**Java watch-outs**
+- Not annotations: the decorator code runs at definition time, no framework or proxy
+- Forgetting `return` in the wrapper → every call returns `None`
+- `@retry` without parentheses passes the function as `times`
+- State lives in closures (`cache = {}` in the outer function), not in fields
+
+
+---
+
+## Day 18 — Generics & Typing
+
+**Built-in generics**
+- `list[str]`, `dict[str, int]`, `tuple[int, ...]` (3.9+); `X | None` (3.10+)
+- Hints are NOT enforced at runtime — checked by `mypy` / `pyright` / IDE
+
+**TypeVar & Generic**
+- `T = TypeVar("T")`; `def first(xs: list[T]) -> T`
+- `class Box(Generic[T])` ≈ `class Box<T>`
+- `TypeVar("T", bound=X)` ≈ `<T extends X>`
+- 3.12+: `def first[T](xs: list[T]) -> T`, `class Box[T]:`
+
+**Callable & Optional**
+- `Callable[[int, str], bool]` ≈ `BiFunction<Integer,String,Boolean>`
+- `Optional[T]` = `T | None` — a plain nullable, not a wrapper object
+- `Protocol` = structural interface (no `implements` needed)
+
+**Java watch-outs**
+- No runtime type checks: `Box[int]("x")` runs fine
+- No wildcards (`? extends`); use `Sequence[T]` / `Iterable[T]` for read-only params
+- Prefer `Iterable`/`Sequence` in params, concrete `list` in returns
+
+
+---
+
+## Day 19 — Modules & Packages
+
+**Module = file, package = folder**
+- `utils.py` → `import utils`; folder + `__init__.py` → package
+- `__init__.py` runs on first import; use it to re-export: `from .models import Product`
+- Any number of classes/functions per file (no one-public-class rule)
+
+**Imports**
+- Absolute: `from shop.models import Product`
+- Relative (inside package): `from .models import Product`, `from ..x import y`
+- `import x as y` alias; `from x import *` honours `__all__`
+- Search path is `sys.path` (script's folder first) ≈ classpath
+
+**Entry points**
+- `if __name__ == "__main__":` ≈ `public static void main`
+- `python -m shop` runs `shop/__main__.py`
+
+**Java watch-outs**
+- No `public`/`private`: `_name` is convention, `__all__` only affects `import *`
+- Circular imports break at import time — extract a third module
+- Don't name a file `math.py`/`json.py` (shadows stdlib)
+- Relative imports fail when the file is run directly — use `python -m pkg.mod`
+
+
+---
+
+## Day 20 — Files, pathlib, JSON & CSV
+
+**pathlib**
+- `Path("a") / "b.txt"` builds paths; `.name`, `.stem`, `.suffix`, `.parent`
+- `p.exists()`, `p.is_dir()`, `p.mkdir(parents=True, exist_ok=True)`
+- `p.glob("*.txt")` / `p.rglob(...)` (recursive); wrap in `sorted()`
+
+**Read / write**
+- `p.read_text(encoding="utf-8")`, `p.write_text(s, encoding="utf-8")`
+- `with open(p) as f:` closes automatically (≈ try-with-resources)
+- Always give `encoding="utf-8"`
+
+**json / csv / toml**
+- `json.loads/dumps` (strings), `json.load/dump` (file objects)
+- `csv.DictReader` / `DictWriter`; open with `newline=""`; values are all `str`
+- `tomllib` is 3.11+ and read-only (`load` needs binary mode); on 3.10 use `tomli`
+
+**Java watch-outs**
+- `Path` is not a `str` — convert with `str(p)` / `as_posix()`
+- Forgetting `encoding` breaks on Windows
+- CSV numbers come back as strings — cast yourself
+- `glob` order is not guaranteed
+
+
+---
+
+## Day 21 — CLI Mini Project (argparse)
+
+**Entry point**
+- `def main(argv=None) -> int` + `if __name__ == "__main__": sys.exit(main())`
+- `sys.argv[1:]` ≈ `args`; pass a list to `parse_args(argv)` to test
+
+**argparse**
+- Positional: `add_argument("name")`; option: `add_argument("--greeting", default="Hello")`
+- Flag: `action="store_true"`; typed: `type=int`; allowed values: `choices=[...]`
+- `nargs="+"` list, `action="append"` repeatable, `add_subparsers(dest="cmd")` git-style
+- `--dry-run` → `ns.dry_run`; `-h` is automatic
+
+**Exit codes**
+- `0` success, non-zero failure; argparse bad input → `SystemExit(2)`
+- Errors go to `print(..., file=sys.stderr)`
+
+**Java watch-outs**
+- Every CLI value is a `str` unless `type=` is set
+- Don't call `sys.exit` inside logic — return a code from `main`
+- Keep logic in pure functions; parsing only in `main`
+
+
+---
+
+## Day 22 — Virtual Environments & pyproject.toml
+
+**Virtual environment**
+- One `.venv/` per project (not a shared `~/.m2`); never install into system Python
+- `python -m venv .venv` → `.venv\Scripts\Activate.ps1` → `deactivate`
+- Inside a venv: `sys.prefix != sys.base_prefix`
+- `uv` = fast venv + pip + lock: `uv add x`, `uv sync`, `uv run python app.py`
+
+**pyproject.toml (≈ pom.xml)**
+- `[build-system]`, `[project]` (`name`, `version`, `requires-python`, `dependencies`)
+- `[project.optional-dependencies] dev = [...]` ≈ test scope
+- `[project.scripts] tool = "pkg.mod:main"` ≈ Main-Class
+- `python -m pip install -e ".[dev]"` = editable install
+
+**Pinning**
+- `==1.2.3` exact, `>=1.2,<2` range, `~=1.2` compatible
+- `pip freeze > requirements.txt` or `uv.lock` = reproducible build
+- Apps pin exactly; libraries use ranges
+
+**Java watch-outs**
+- Forgetting to activate → packages go to the global Python
+- Use `python -m pip`, not bare `pip`
+- Commit `pyproject.toml` + lock file; ignore `.venv/`
+
+
+---
+
+## Day 23 — pytest Basics
+
+**Writing tests**
+- File `test_*.py`, function `test_*`; no class needed
+- Plain `assert x == y` (rich diff on failure); no `assertEquals`
+- `pytest.raises(ValueError, match="regex")` = `assertThrows`
+- Floats: `assert a == pytest.approx(0.3)`
+
+**Fixtures**
+- `@pytest.fixture` = `@BeforeEach`; injected by parameter name
+- Fixtures can use other fixtures; new instance per test by default
+- Built-ins: `tmp_path` (temp dir), `monkeypatch`, `capsys`
+
+**Parametrize**
+- `@pytest.mark.parametrize("a, b", [(1, 2), (3, 4)])` = `@ParameterizedTest`
+- `pytest.param(..., id="name")` for readable test ids
+
+**Run**
+- `pytest -v`, `pytest -k word`, `pytest -x` (stop at first failure)
+
+**Java watch-outs**
+- Name must start with `test_` or the test silently never runs
+- Don't compare floats with `==`
+- Fixtures are matched by parameter NAME, not annotation
+
+
+---
+
+## Day 24 — Logging
+
+**Loggers**
+- `log = logging.getLogger(__name__)` at top of every module
+- Levels: `DEBUG < INFO < WARNING < ERROR < CRITICAL`; default threshold is `WARNING`
+- Dotted names form a hierarchy; records propagate to parent handlers
+
+**Handlers & formatters**
+- Handler = Appender (`StreamHandler`, `FileHandler`); each has its own level
+- `Formatter("%(asctime)s %(name)s %(levelname)s %(message)s")`
+- Quick setup: `logging.basicConfig(level=logging.INFO, format=...)`
+- Big setups: `logging.config.dictConfig({...})`
+
+**Using it**
+- `log.info("user=%s", u)` — pass args, not f-strings
+- `log.exception("msg")` inside `except` adds the traceback
+- Context (MDC): `LoggerAdapter(log, {"req": id})` or a `Filter`
+
+**Java watch-outs**
+- `info` prints nothing by default (root level is WARNING)
+- `basicConfig` is ignored if the root logger already has handlers
+- Re-adding a handler on each call duplicates output
+- Libraries log; only the application configures handlers
+
+
+---
+
+## Day 25 — Sorting & Heaps
+
+**Sorting**
+- `sorted(it)` → new list; `lst.sort()` → in place, returns `None`
+- `key=` function replaces `Comparator`; `reverse=True` for descending
+- Multi-key: key returns a tuple `(e.dept, -e.salary)`
+- Sort is stable (equal keys keep order)
+- `operator.attrgetter("age")` / `itemgetter(1)` instead of lambdas
+
+**heapq (min-heap on a list)**
+- `heappush(h, x)`, `heappop(h)`, `h[0]` = peek, `heapify(lst)`
+- Max-heap: push negatives
+- Objects/ties: push `(priority, counter, obj)`
+- `nlargest(n, it, key=)`, `nsmallest(n, it, key=)`, `merge(*sorted_iterables)`
+
+**Java watch-outs**
+- `x = lst.sort()` gives `None`
+- No two-argument comparator; use `key` (or `functools.cmp_to_key` as last resort)
+- A heap list is not fully sorted, only `h[0]` is guaranteed smallest
+- Mixed types (`int` vs `str`) can't be sorted: `TypeError`
+
+
+---
+
+## Day 26 — Copy & Mutability
+
+**References**
+- `b = a` never copies; both names point to the same object
+- `==` compares values, `is` compares identity
+- Mutable: `list`, `dict`, `set`, most objects; immutable: `int`, `str`, `tuple`, `frozenset`
+
+**Copying**
+- Shallow: `a.copy()`, `list(a)`, `a[:]`, `copy.copy(a)` — inner objects still shared
+- Deep: `copy.deepcopy(a)` — recursive; handles cycles and shared refs
+- Immutable "copy" of objects: `dataclasses.replace(obj, x=1)` on a frozen dataclass
+
+**Shared-state bugs**
+- `[[0] * 3] * 3` → 3 names for one row; use `[[0] * 3 for _ in range(3)]`
+- Class attribute `tags = []` is shared; create in `__init__`
+- Mutable default args (Day 05)
+- Functions that mutate arguments: return a new object instead
+
+**Java watch-outs**
+- Java primitives are copied on assignment; in Python every name is a reference (ints are just immutable)
+- `new ArrayList<>(a)` is shallow, same as `a.copy()`
+- `t[0] += [5]` on a tuple mutates the inner list AND raises `TypeError`
+
+
+---
+
+## Day 27 — Thread & Process Pools
+
+**`concurrent.futures` (Java `ExecutorService`)**
+- `with ThreadPoolExecutor(max_workers=4) as ex:` → auto shutdown + wait on exit
+- `ex.submit(fn, *args)` → `Future`; `.result()` blocks (like `Future.get()`)
+- `ex.map(fn, items)` → results in input order (like `invokeAll`)
+- `as_completed(futures)` → yields in finish order (like `CompletionService`)
+
+**Threads vs processes**
+- Threads → I/O-bound (network, files, sleep); GIL is released while waiting
+- Processes → CPU-bound; each has its own interpreter + GIL
+- Process args/results are pickled → use top-level functions, keep data small
+- Windows: `if __name__ == "__main__":` guard is mandatory for `ProcessPoolExecutor`
+
+**Errors & timeouts**
+- Exception in worker is re-raised by `.result()` (no `ExecutionException` wrapper)
+- `.result(timeout=1)` → `concurrent.futures.TimeoutError`
+- `.cancel()` works only on not-yet-started tasks; `.exception()` returns it without raising
+
+**Java watch-outs**
+- No `shutdown()` call needed if you use `with`
+- Worker threads share memory → still need `threading.Lock` for shared counters
+- `map` raises the first failure only when you iterate to that item
+- Lambdas/closures can't be pickled → can't go to a process pool
+
+
+---
+
+## Day 28 — asyncio Basics
+
+**Coroutines (Java `CompletableFuture`)**
+- `async def f()` → calling it returns a coroutine; nothing runs yet
+- `await f()` runs it and gives the result; only allowed inside `async def`
+- Entry point: `asyncio.run(main())` (once, at the top)
+- Single thread, cooperative: tasks switch only at `await`
+
+**Concurrency tools**
+- `asyncio.gather(a(), b())` → run together, results in input order (like `allOf`)
+- `asyncio.create_task(c)` → schedule now, `await` it later
+- `asyncio.wait_for(c, timeout=1)` → `asyncio.TimeoutError` (like `orTimeout`)
+- `gather(..., return_exceptions=True)` → errors come back as values
+- `asyncio.Semaphore(n)`, `asyncio.Queue()` → limit concurrency / producer-consumer
+- 3.11+: `async with asyncio.TaskGroup() as tg:` and `asyncio.timeout(1)`
+
+**Use it for**
+- Many slow I/O calls (HTTP, DB) with one thread
+- Not for CPU work; blocking calls (`time.sleep`, `requests`) freeze everything
+
+**Java watch-outs**
+- Forgetting `await` → you get a coroutine object, not the value (and a "never awaited" warning)
+- `time.sleep()` blocks the loop; use `await asyncio.sleep()` or `await asyncio.to_thread(fn)`
+- `create_task` result must be kept/awaited or it may be garbage-collected
+- Don't call `asyncio.run` inside a running loop (e.g. Jupyter) → use `await`
+
+
+---
+
+## Day 29 — Lint & Type-Check
+
+**Tools**
+- `pip install ruff mypy`
+- `ruff check` → lint (Checkstyle/PMD); `ruff check --fix` → safe auto-fixes
+- `ruff format` → formatter (google-java-format); `--check` / `--diff` to preview
+- `mypy file.py` → static types (the compiler you don't get by default); `--strict` for all-annotated code
+
+**Common ruff codes**
+- `F401` unused import, `F841` unused variable
+- `E711` `== None` → `is None`; `E712` `== True`
+- `E722` bare `except:`; `E401` several imports on one line
+- Pass `--select E,F` for stable output (default rules change by version)
+
+**mypy messages**
+- `Incompatible types in assignment`
+- `Argument 1 to "f" has incompatible type "str"; expected "int"`
+- `Missing return statement`
+- `Function is missing a type annotation` (strict only)
+
+**Config**
+- `pyproject.toml` → `[tool.ruff]`, `[tool.ruff.lint] select = [...]`, `[tool.mypy] strict = true`
+- Silence one line: `# noqa: F401` (ruff), `# type: ignore[code]` (mypy)
+
+**Java watch-outs**
+- Type hints are NOT enforced at runtime; only mypy/IDE checks them
+- mypy is opt-in: green tests ≠ type-correct code
+- `X | None` is the `Optional<X>`; mypy makes you check before use
+- Run lint + format + mypy before every commit (or in CI)
+
+
+---
+
+## Day 30 — Final Refactor (Java → Python)
+
+**Porting checklist**
+- `class` + getters/ctor → `@dataclass(frozen=True)` (Java `record`)
+- `enum` → `class X(Enum)`; `X.valueOf("A")` → `X["A"]`
+- `extends RuntimeException` → `class FooError(Exception)`
+- `Optional<T>` → `T | None`; `OptionalDouble` → `float | None`
+- `size()` → `__len__`; `toString()` → dataclass auto `__repr__`
+
+**Streams → comprehensions**
+- `stream().filter().map().toList()` → `[f(x) for x in xs if cond(x)]`
+- `mapToDouble(..).sum()` → `sum(o.amount for o in orders)`
+- `findFirst()` → `next((o for o in orders if ...), None)`
+- `groupingBy` → `defaultdict(list)` or loop; `counting()` → `Counter`
+- `sorted(Comparator...).limit(n)` → `sorted(xs, key=..., reverse=True)[:n]`
+- `TreeMap` → `dict(sorted(d.items()))`
+
+**Quality gate**
+- `pytest -v` → behaviour; `ruff check` + `ruff format` → style; `mypy --strict` → types
+- Write the test first, then port one method at a time
+
+**Java watch-outs**
+- `HashMap` order is random; Python dicts keep insertion order
+- No `private`: `_name` is only a convention
+- Float sums can differ in the last digits; compare with `pytest.approx`
+- Don't translate line by line — drop getters, builders, null checks, boilerplate
+

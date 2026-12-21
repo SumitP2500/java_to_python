@@ -1,0 +1,15 @@
+# Day 22 template - fill in every TODO (tasks 5 and 6), then run day22_tasks.py.
+# This file is NOT installed or built by the stubs; it is only read as text.
+
+[build-system]
+requires = ["setuptools>=68"]            # the "plugin" that builds the package (like maven-compiler-plugin)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "TODO"                            # TODO: set to "java-to-python"
+version = "TODO"                         # TODO: set to "0.1.0"
+# TODO: add   requires-python = ">=3.10"
+# TODO: add   dependencies = []         (runtime deps, e.g. ["requests>=2.31,<3"])
+
+# TODO: add a [project.optional-dependencies] table with   dev = ["pytest>=8"]
+# TODO (optional): add a [project.scripts] table:   mytool = "package.module:main"
