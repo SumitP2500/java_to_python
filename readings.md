@@ -31,12 +31,14 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 ---
 
 ## Day 02 — Dicts & Comprehensions
+
 **Basics**
 - `HashMap<K,V>` = `dict`: `d = {"a": 1}`; keys are unique, insertion order is kept
 - `d["a"]` raises `KeyError` if missing; `d.get("a")` returns `None`
 - `getOrDefault` = `d.get("a", 0)`
 - `"a" in d` = `containsKey`
-- `d["a"] = 5` = `put`; `del d["a"]` = `remove`
+- `d["a"] = 5` = `put`
+- Delete: `del d["a"]` (raises if missing) or `d.pop("a")` (returns the value; `d.pop("a", None)` never raises)
 
 **Handy methods**
 - `d.setdefault("a", [])` — returns value, inserts default if missing
@@ -46,7 +48,7 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 
 **Frequency count (Java `merge`)**
 - `counts[w] = counts.get(w, 0) + 1`
-- or `collections.Counter(words)`
+- or `collections.Counter(words)` — a dict subclass; missing key gives `0`; `.most_common()` is sorted by count
 
 **Grouping (Java `computeIfAbsent`)**
 - `groups.setdefault(key, []).append(item)`
@@ -54,12 +56,21 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 
 **Dict comprehension (Java `Collectors.toMap`)**
 - `{w: len(w) for w in words}`
-- with filter: `{w: len(w) for w in words if w}`
+- with filter: `{w.strip(): len(w.strip()) for w in words if w.strip()}` — blank strings are falsy, so the `if` drops them
+- Invert: `{v: k for k, v in d.items()}` (duplicate values overwrite each other)
+
+**Sorting entries**
+- `sorted(d.items(), key=lambda kv: kv[1], reverse=True)` — sort by value, descending
+- `sorted` returns a new list; `key` is called once per item; the sort is stable
+- Print: `for k, v in result: print(f"{k}: {v}")`
 
 **Java watch-outs**
 - Missing key with `[]` throws, it does not return null
 - Don't change a dict's size while looping over it (copy: `list(d.items())`)
 - Keys must be hashable: `str`, `int`, `tuple` OK; `list` not OK
+- Before Python 3.12, don't reuse the same quote type inside an f-string: `f"{d['a']}"`, not `f"{d["a"]}"`
+
+**Examples:** `day02_tasks.py` (6 tasks: basics, word frequency, group by, comprehension, sorted items, invert)
 
 ---
 

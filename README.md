@@ -27,7 +27,7 @@ java_to_python/
 | Day | Folder Name | Java Concept | Python Target | 15-Min Practice Deliverable |
 | :--- | :--- | :--- | :--- | :--- |
 | **01** | [`day_01_conditions_loops`](day_01_conditions_loops/readme.md) | `if/else`, `for`, `while`, Streams | `if/elif/else`, `for`, `while`, `range()`, comprehensions | Condition & loop demos (`if`, `if-else`, `if-elif-else`, `for-each`, counter, `while`) |
-| **02** | `day_02_dicts_comprehensions` | `HashMap`, `Collectors.toMap()`, `getOrDefault()` | `dict`, dict comprehensions, `.get()`, `setdefault()` | Translate `countWordLengths` and frequency map builders |
+| **02** | [`day_02_dicts_comprehensions`](day_02_dicts_comprehensions/readme.md) | `HashMap`, `Collectors.toMap()`, `getOrDefault()` | `dict`, dict comprehensions, `.get()`, `setdefault()` | Translate `countWordLengths` and frequency map builders |
 | **03** | `day_03_sets_math` | `HashSet`, `retainAll()`, `addAll()`, `removeAll()` | `set` literals, `|`, `&`, `-`, `^`, set comprehensions | Deduplicate records and compute set diffs/intersections |
 | **04** | `day_04_tuples_unpacking` | `Pair`, `Map.Entry`, indexed loops | `tuple`, multiple assignment, `enumerate()`, `zip()` | Pair parallel lists and unpack nested tuple records |
 | **05** | `day_05_functions_args` | Method overloading, varargs (`T...`) | Default args, keyword args, `*args`, `**kwargs` | Refactor 3 overloaded Java helper methods into 1 Python function |
