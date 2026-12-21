@@ -1,12 +1,12 @@
 # Java -> Python Detailed Reading Notes
 
-Use this file to refresh concepts after each lesson. Detailed file descriptions are maintained in each day's `manifest.md`.
+Use this file to refresh concepts after each lesson. Detailed file descriptions are maintained in each day's folder `readme.md`.
 
 ## Repository Layout
 - `day_XX_topic/` - dedicated folder for one learning day.
 - `readme.md` - high-level 30-day roadmap.
 - `readings.md` - detailed concepts and examples for all days.
-- `day_XX_topic/manifest.md` - file inventory and purpose for that day.
+- `day_XX_topic/readme.md` - file inventory and purpose for that day.
 
 ## Day 01 — Conditions & Loops
 - **Conditions:** `:` replaces `{`; indentation replaces `}`; `elif` replaces `else if`; `and`/`or`/`not` replace `&&`/`||`/`!`.

@@ -5,7 +5,7 @@ A practical 30-day translation plan designed for experienced Java developers tra
 ## Daily 15-Minute Routine
 1. **Read (3 mins):** Compare the Java pattern against its Pythonic equivalent and record detailed takeaways in `readings.md`.
 2. **Learn (2 mins):** Note one syntax rule or Java-to-Python pitfall (e.g., truthiness, mutable defaults, `len()`).
-3. **Practice (10 mins):** Create `day_XX_<topic_name>/`, write and run the daily translation drill, add or update the folder's `manifest.md`, and push to GitHub.
+3. **Practice (10 mins):** Create `day_XX_<topic_name>/`, write and run the daily translation drill, add or update the folder's `readme.md`, and push to GitHub.
 
 ## Repository Structure
 ```text
@@ -13,7 +13,7 @@ java_to_python/
 ├── readme.md                  # Master 30-day roadmap (this file)
 ├── readings.md                # Detailed day-wise concepts & Java equivalents
 ├── day_01_conditions_loops/
-│   ├── manifest.md            # File inventory and Day 01 manifest
+│   ├── readme.md              # File inventory and Day 01 overview
 │   └── *.py                   # Day 01 executable examples
 ├── day_02_dicts_comprehensions/
 ├── ...
@@ -26,7 +26,7 @@ java_to_python/
 
 | Day | Folder Name | Java Concept | Python Target | 15-Min Practice Deliverable |
 | :--- | :--- | :--- | :--- | :--- |
-| **01** | `day_01_conditions_loops` | `if/else`, `for`, `while`, Streams | `if/elif/else`, `for`, `while`, `range()`, comprehensions | Condition & loop demos (`if`, `if-else`, `if-elif-else`, `for-each`, counter, `while`) |
+| **01** | [`day_01_conditions_loops`](day_01_conditions_loops/readme.md) | `if/else`, `for`, `while`, Streams | `if/elif/else`, `for`, `while`, `range()`, comprehensions | Condition & loop demos (`if`, `if-else`, `if-elif-else`, `for-each`, counter, `while`) |
 | **02** | `day_02_dicts_comprehensions` | `HashMap`, `Collectors.toMap()`, `getOrDefault()` | `dict`, dict comprehensions, `.get()`, `setdefault()` | Translate `countWordLengths` and frequency map builders |
 | **03** | `day_03_sets_math` | `HashSet`, `retainAll()`, `addAll()`, `removeAll()` | `set` literals, `|`, `&`, `-`, `^`, set comprehensions | Deduplicate records and compute set diffs/intersections |
 | **04** | `day_04_tuples_unpacking` | `Pair`, `Map.Entry`, indexed loops | `tuple`, multiple assignment, `enumerate()`, `zip()` | Pair parallel lists and unpack nested tuple records |

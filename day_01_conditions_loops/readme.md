@@ -1,4 +1,4 @@
-# Day 01 — Conditions & Loops Manifest
+# Day 01 — Conditions & Loops
 
 ## Goal
 Practice Python conditionals and loops while translating Java `if`, `for`, `while`, stream, and collection patterns.
