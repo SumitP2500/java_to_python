@@ -22,6 +22,47 @@ java_to_python/
 
 ---
 
+## Progress Tracker
+
+**Current day:** 04 (next up) &nbsp;|&nbsp; **Completed:** 3 / 30
+
+_Update this table when a day's tasks run correctly and are pushed. Status: ✅ Done, 🔄 In progress/Next, ⬜ Todo._
+
+| Day | Topic | Status |
+| :--- | :--- | :--- |
+| 01 | `conditions_loops` | ✅ Done |
+| 02 | `dicts_comprehensions` | ✅ Done |
+| 03 | `sets_math` | ✅ Done |
+| 04 | `tuples_unpacking` | 🔄 Next |
+| 05 | `functions_args` | ⬜ Todo |
+| 06 | `null_safety_guards` | ⬜ Todo |
+| 07 | `strings_formatting` | ⬜ Todo |
+| 08 | `dataclasses` | ⬜ Todo |
+| 09 | `enums_match` | ⬜ Todo |
+| 10 | `protocols_abc` | ⬜ Todo |
+| 11 | `inheritance_mro` | ⬜ Todo |
+| 12 | `exceptions` | ⬜ Todo |
+| 13 | `context_managers` | ⬜ Todo |
+| 14 | `dunder_methods` | ⬜ Todo |
+| 15 | `generators_itertools` | ⬜ Todo |
+| 16 | `yield_iterators` | ⬜ Todo |
+| 17 | `decorators` | ⬜ Todo |
+| 18 | `generics_typing` | ⬜ Todo |
+| 19 | `modules_packages` | ⬜ Todo |
+| 20 | `files_pathlib` | ⬜ Todo |
+| 21 | `cli_mini_project` | ⬜ Todo |
+| 22 | `env_pyproject` | ⬜ Todo |
+| 23 | `pytest_basics` | ⬜ Todo |
+| 24 | `logging` | ⬜ Todo |
+| 25 | `sorting_heaps` | ⬜ Todo |
+| 26 | `copy_mutability` | ⬜ Todo |
+| 27 | `thread_process_pools` | ⬜ Todo |
+| 28 | `asyncio_basics` | ⬜ Todo |
+| 29 | `lint_typecheck` | ⬜ Todo |
+| 30 | `final_refactor` | ⬜ Todo |
+
+---
+
 ## Phase 1: Syntax, Collections & Functions (Days 1–7)
 
 | Day | Folder Name | Java Concept | Python Target | 15-Min Practice Deliverable |
