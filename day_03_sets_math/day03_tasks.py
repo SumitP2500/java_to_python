@@ -10,9 +10,9 @@ def task1_basics():
     s = {1,2,3}
     s.add(4)
     s.add(2)
-    print(f"Set: {set}")
+    print(f"Set: {s}")
     # s.remove(10) # KeyError: 10
-    print(f"set discard method on nonpresence item: {s.discard(10)}")
+    s.discard(10)
 
     print(f"3 in s:{3 in s}")
     print(f"Length of len(s) : {len(s)}")
@@ -50,8 +50,8 @@ def task4_set_comprehension():
     words = ["Java", "java", " API", "api ", ""]
     # set of lower-case, stripped, non-empty words
     # set = { word.strip().lower() for word in words if word.strip()}
-    set = { lcw for word in words if(lcw:= word.strip().lower())}
-    print(f"Set Comprehension lowsercase set: {set}")
+    s = { lcw for word in words if(lcw:= word.strip().lower())}
+    print(f"Set Comprehension lowsercase set: {s}")
     # Expected: {"java", "api"}
     print("==================================================================")
 
@@ -86,9 +86,9 @@ def task6_diff_report():
     yesterday = {101, 102, 103, 104}
     today = {102, 104, 105, 106}
     # print added, removed, unchanged as sorted lists
-    print(f"Added: {list(today - yesterday)}")
-    print(f"Removed: {list(yesterday - today)}")
-    print(f"Unchanged: {list(sorted(yesterday & today))}")
+    print(f"Added: {sorted(today - yesterday)}")
+    print(f"Removed: {sorted(yesterday - today)}")
+    print(f"Unchanged: {sorted(yesterday & today)}")
     # Expected: added=[105, 106] removed=[101, 103] unchanged=[102, 104]
     print("==================================================================")
 
@@ -96,13 +96,21 @@ def task6_diff_report():
 def task7_permissions():
     required = {"read", "write"}
     user = {"read", "delete"}
-    # TODO: print has_all (required <= user), missing (required - user), extra (user - required)
+    # print has_all (required <= user), missing (required - user), extra (user - required)
+    print(f"required <= user, it checks: {required <= user}")
+    print(f"missing (required - user): {(required - user)}")
+    print(f"Extra: {(user - required)}")
     # Expected: False, {"write"}, {"delete"}
     # Then try user = {"read", "write", "admin"} -> True, set(), {"admin"}
-    pass
-
+    user = {"read", "write", "admin"}
+    print(f"required <= user, it checks: {required <= user}")
+    print(f"missing (required - user): {(required - user)}")
+    print(f"Extra: {(user - required)}")
+    print("==================================================================")
+    
 
 def task8_tag_matcher():
+    # titles sharing >= 2 tags with query, ranked by overlap (highest first)
     articles = {
         "Intro to Python": {"python", "beginner", "tutorial"},
         "Java vs Python": {"java", "python", "comparison"},
@@ -110,10 +118,16 @@ def task8_tag_matcher():
         "Python Tips": {"python", "tutorial", "tips"},
     }
     query = {"python", "tutorial", "beginner"}
-    # TODO: titles sharing >= 2 tags with query, ranked by overlap (highest first)
-    # Expected: [("Intro to Python", 3), ("Python Tips", 2)]
-    pass
+    output = []
+    for k,v in articles.items():
+        tag_count = len(v & query)
+        if tag_count >= 2:
+            output.append((k, tag_count))
+    output.sort(key=lambda pair:pair[1], reverse=True)
 
+    print(output)
+    # Expected: [("Intro to Python", 3), ("Python Tips", 2)]
+    print("==================================================================")
 
 if __name__ == "__main__":
     for task in (task1_basics, task2_set_math, task3_dedupe, task4_set_comprehension,
