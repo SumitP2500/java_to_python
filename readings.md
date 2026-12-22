@@ -92,6 +92,14 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 
 **Set comprehension**
 - `{w.lower() for w in words if w}`
+- Avoid calling `w.strip()` twice with the walrus: `{c for w in words if (c := w.strip().lower())}`
+
+**Seen-set pattern (dedupe records, keep first)**
+- `if key not in seen: seen.add(key); out.append(rec)` (Java: `if (seen.add(key))`)
+
+**Reports / ranking**
+- Wrap in `sorted(...)` for stable output: `sorted(today - yesterday)` (set order is never guaranteed)
+- Rank pairs: `out.sort(key=lambda p: p[1], reverse=True)` (stable, ties keep input order)
 
 **Dedupe**
 - `list(set(items))` loses order; keep order with `list(dict.fromkeys(items))`
@@ -100,6 +108,11 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - `{}` is a dict, not a set
 - Sets can't hold lists or dicts; use tuples
 - Never rely on set order
+- `{k, v}` builds a **set**, not a pair: use `(k, v)` for a tuple (order lost, and equal values collapse)
+- `s.discard(x)` returns `None`; call it as a statement, don't print its result
+- Don't name a variable `set`: it shadows the built-in, so `set()` breaks in that scope
+
+**Examples:** `day03_tasks.py` (8 tasks: basics, set math, dedupe, comprehension, record dedupe, diff report, permissions, tag matcher)
 
 ---
 
