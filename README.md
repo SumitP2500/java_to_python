@@ -24,7 +24,7 @@ java_to_python/
 
 ## Progress Tracker
 
-**Current day:** 04 (next up) &nbsp;|&nbsp; **Completed:** 3 / 30
+**Current day:** 05 (next up) &nbsp;|&nbsp; **Completed:** 4 / 30
 
 _Update this table when a day's tasks run correctly and are pushed. Status: ✅ Done, 🔄 In progress/Next, ⬜ Todo._
 
@@ -33,8 +33,8 @@ _Update this table when a day's tasks run correctly and are pushed. Status: ✅ 
 | 01 | `conditions_loops` | ✅ Done |
 | 02 | `dicts_comprehensions` | ✅ Done |
 | 03 | `sets_math` | ✅ Done |
-| 04 | `tuples_unpacking` | 🔄 Next |
-| 05 | `functions_args` | ⬜ Todo |
+| 04 | `tuples_unpacking` | ✅ Done |
+| 05 | `functions_args` | 🔄 Next |
 | 06 | `null_safety_guards` | ⬜ Todo |
 | 07 | `strings_formatting` | ⬜ Todo |
 | 08 | `dataclasses` | ⬜ Todo |
@@ -70,7 +70,7 @@ _Update this table when a day's tasks run correctly and are pushed. Status: ✅ 
 | **01** | [`day_01_conditions_loops`](day_01_conditions_loops/readme.md) | `if/else`, `for`, `while`, Streams | `if/elif/else`, `for`, `while`, `range()`, comprehensions | Condition & loop demos (`if`, `if-else`, `if-elif-else`, `for-each`, counter, `while`) |
 | **02** | [`day_02_dicts_comprehensions`](day_02_dicts_comprehensions/readme.md) | `HashMap`, `Collectors.toMap()`, `getOrDefault()` | `dict`, dict comprehensions, `.get()`, `setdefault()` | Translate `countWordLengths` and frequency map builders |
 | **03** | [`day_03_sets_math`](day_03_sets_math/readme.md) | `HashSet`, `retainAll()`, `addAll()`, `removeAll()` | `set` literals, `|`, `&`, `-`, `^`, set comprehensions | Deduplicate records and compute set diffs/intersections |
-| **04** | `day_04_tuples_unpacking` | `Pair`, `Map.Entry`, indexed loops | `tuple`, multiple assignment, `enumerate()`, `zip()` | Pair parallel lists and unpack nested tuple records |
+| **04** | [`day_04_tuples_unpacking`](day_04_tuples_unpacking/readme.md) | `Pair`, `Map.Entry`, indexed loops | `tuple`, multiple assignment, `enumerate()`, `zip()` | Pair parallel lists and unpack nested tuple records |
 | **05** | `day_05_functions_args` | Method overloading, varargs (`T...`) | Default args, keyword args, `*args`, `**kwargs` | Refactor 3 overloaded Java helper methods into 1 Python function |
 | **06** | `day_06_null_safety_guards` | `Optional<T>`, `Objects.requireNonNull()` | `None`, `T | None`, truthiness, walrus operator (`:=`) | Rewrite nested null-check chains using guard clauses |
 | **07** | `day_07_strings_formatting` | `String.format()`, `StringBuilder`, `.substring()` | f-strings, slicing `[start:stop:step]`, `"".join()`, `.split()` | Build a clean log/CSV line parser and formatter |

@@ -120,29 +120,44 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 
 **Basics (Java `Pair` / `Map.Entry`)**
 - `t = (1, "a")`; immutable; `t[0]`; `len(t)`
-- One-item tuple needs a comma: `(5,)`
+- One-item tuple needs a comma: `(5,)` or `5,`; `(5)` is just an `int`
+- The comma makes the tuple, not the parentheses: `t = 1, 2` is a tuple
 - Hashable if contents are → usable as dict keys / set items
 
 **Unpacking**
-- `x, y = (1, 2)`; swap: `a, b = b, a`
+- `x, y = (1, 2)`; swap: `a, b = b, a` (right side packs a tuple, left side unpacks it)
 - `first, *rest = [1, 2, 3, 4]` → `rest = [2, 3, 4]`
+- `first, *middle, last = (1, 2, 3, 4, 5)` → `middle = [2, 3, 4]` (always a **list**, even from a tuple)
 - `head, *_, last = items`
-- Nested: `name, (x, y) = ("p", (3, 4))`
+- Nested: `name, (x, y) = ("p", (3, 4))`; in loops: `for name, (x, y) in points`
 - `_` = "ignore this value"
 
+**`*` in a function call (unpack into arguments)**
+- `zip(*pairs)` = `zip(p1, p2, ...)`: transposes rows into columns
+- `letters, numbers = zip(*[("a", 1), ("b", 2)])` → `("a", "b")`, `(1, 2)`
+- Not the same `*` as assignment (collects leftovers) or `def f(*args)` (collects arguments into a tuple)
+
 **Loop helpers**
-- `for i, v in enumerate(items, start=1)`
+- `for i, v in enumerate(items, start=1)`: yields `(index, value)` tuples; loop over it directly (no `.items()`, that is for dicts)
 - `for a, b in zip(list1, list2)` — stops at the shortest
+- `zip(..., strict=True)` (3.10+) raises `ValueError` if lengths differ
+- `zip_longest(a, b, fillvalue="-")` pads to the longest
 - `dict(zip(keys, values))` builds a dict
 - `for k, v in d.items()` unpacks entries
 
 **Functions returning many values**
 - `return a, b` returns a tuple; caller does `x, y = f()`
+- Hint it as `-> tuple` or `-> tuple[int, int, float]` (not `-> dict`)
+
+**Tuple keys (replaces a `record` key class)**
+- Count: `counts[key] = counts.get(key, 0) + 1`, or `Counter(items)` in one line
+- Top entry: `pair, n = max(counts.items(), key=lambda kv: kv[1])`
 
 **Java watch-outs**
-- Tuples can't be changed: `t[0] = 1` → `TypeError`
-- `zip` silently drops extra items (use `itertools.zip_longest` to keep them)
+- Tuples can't be changed: `t[0] = 1` → `TypeError` (catch with `try/except TypeError as e`)
+- `zip` silently drops extra items (use `itertools.zip_longest` to keep them, or `strict=True` to fail loudly)
 - `zip` returns an iterator; wrap in `list()` to print
+- `print(enumerate(x))` only shows `<enumerate object ...>`; use `list(enumerate(x))` to see the pairs
 
 ---
 
