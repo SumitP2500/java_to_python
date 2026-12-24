@@ -26,40 +26,19 @@ java_to_python/
 
 **Current day:** 05 (next up) &nbsp;|&nbsp; **Completed:** 4 / 30
 
-_Update this table when a day's tasks run correctly and are pushed. Status: ✅ Done, 🔄 In progress/Next, ⬜ Todo._
+_Update this table when a day's tasks run correctly and are pushed. Status icon sits after the day number: ✅ Done, 🔄 In progress/Next, ⬜ Todo._
 
-| Day | Topic | Status |
-| :--- | :--- | :--- |
-| 01 | `conditions_loops` | ✅ Done |
-| 02 | `dicts_comprehensions` | ✅ Done |
-| 03 | `sets_math` | ✅ Done |
-| 04 | `tuples_unpacking` | ✅ Done |
-| 05 | `functions_args` | 🔄 Next |
-| 06 | `null_safety_guards` | ⬜ Todo |
-| 07 | `strings_formatting` | ⬜ Todo |
-| 08 | `dataclasses` | ⬜ Todo |
-| 09 | `enums_match` | ⬜ Todo |
-| 10 | `protocols_abc` | ⬜ Todo |
-| 11 | `inheritance_mro` | ⬜ Todo |
-| 12 | `exceptions` | ⬜ Todo |
-| 13 | `context_managers` | ⬜ Todo |
-| 14 | `dunder_methods` | ⬜ Todo |
-| 15 | `generators_itertools` | ⬜ Todo |
-| 16 | `yield_iterators` | ⬜ Todo |
-| 17 | `decorators` | ⬜ Todo |
-| 18 | `generics_typing` | ⬜ Todo |
-| 19 | `modules_packages` | ⬜ Todo |
-| 20 | `files_pathlib` | ⬜ Todo |
-| 21 | `cli_mini_project` | ⬜ Todo |
-| 22 | `env_pyproject` | ⬜ Todo |
-| 23 | `pytest_basics` | ⬜ Todo |
-| 24 | `logging` | ⬜ Todo |
-| 25 | `sorting_heaps` | ⬜ Todo |
-| 26 | `copy_mutability` | ⬜ Todo |
-| 27 | `thread_process_pools` | ⬜ Todo |
-| 28 | `asyncio_basics` | ⬜ Todo |
-| 29 | `lint_typecheck` | ⬜ Todo |
-| 30 | `final_refactor` | ⬜ Todo |
+| Week 1 (Days 1–7) | Week 2 (Days 8–14) | Week 3 (Days 15–21) | Week 4 (Days 22–30) |
+| :--- | :--- | :--- | :--- |
+| 01 ✅ `conditions_loops` | 08 ⬜ `dataclasses` | 15 ⬜ `generators_itertools` | 22 ⬜ `env_pyproject` |
+| 02 ✅ `dicts_comprehensions` | 09 ⬜ `enums_match` | 16 ⬜ `yield_iterators` | 23 ⬜ `pytest_basics` |
+| 03 ✅ `sets_math` | 10 ⬜ `protocols_abc` | 17 ⬜ `decorators` | 24 ⬜ `logging` |
+| 04 ✅ `tuples_unpacking` | 11 ⬜ `inheritance_mro` | 18 ⬜ `generics_typing` | 25 ⬜ `sorting_heaps` |
+| 05 🔄 `functions_args` | 12 ⬜ `exceptions` | 19 ⬜ `modules_packages` | 26 ⬜ `copy_mutability` |
+| 06 ⬜ `null_safety_guards` | 13 ⬜ `context_managers` | 20 ⬜ `files_pathlib` | 27 ⬜ `thread_process_pools` |
+| 07 ⬜ `strings_formatting` | 14 ⬜ `dunder_methods` | 21 ⬜ `cli_mini_project` | 28 ⬜ `asyncio_basics` |
+| | | | 29 ⬜ `lint_typecheck` |
+| | | | 30 ⬜ `final_refactor` |
 
 ---
 
