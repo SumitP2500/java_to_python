@@ -34,8 +34,8 @@ _Update this table when a day's tasks run correctly and are pushed. Status icon 
 | 02 ✅ `dicts_comprehensions` | 09 ⬜ `enums_match` | 16 ⬜ `yield_iterators` | 23 ⬜ `pytest_basics` |
 | 03 ✅ `sets_math` | 10 ⬜ `protocols_abc` | 17 ⬜ `decorators` | 24 ⬜ `logging` |
 | 04 ✅ `tuples_unpacking` | 11 ⬜ `inheritance_mro` | 18 ⬜ `generics_typing` | 25 ⬜ `sorting_heaps` |
-| 05 🔄 `functions_args` | 12 ⬜ `exceptions` | 19 ⬜ `modules_packages` | 26 ⬜ `copy_mutability` |
-| 06 ⬜ `null_safety_guards` | 13 ⬜ `context_managers` | 20 ⬜ `files_pathlib` | 27 ⬜ `thread_process_pools` |
+| 05 ✅ `functions_args` | 12 ⬜ `exceptions` | 19 ⬜ `modules_packages` | 26 ⬜ `copy_mutability` |
+| 06 🔄 `null_safety_guards` | 13 ⬜ `context_managers` | 20 ⬜ `files_pathlib` | 27 ⬜ `thread_process_pools` |
 | 07 ⬜ `strings_formatting` | 14 ⬜ `dunder_methods` | 21 ⬜ `cli_mini_project` | 28 ⬜ `asyncio_basics` |
 | | | | 29 ⬜ `lint_typecheck` |
 | | | | 30 ⬜ `final_refactor` |

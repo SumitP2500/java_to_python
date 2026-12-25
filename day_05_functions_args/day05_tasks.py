@@ -1,78 +1,108 @@
 """Day 05 tasks - Functions & Arguments. Fill in each TODO, then run:
     python day_05_functions_args/day05_tasks.py
 """
-
+import math
 
 # ---------- Warm-ups ----------
 
 def greet(name, greeting="Hello"):
-    # TODO: return f"{greeting}, {name}!"
-    pass
+    return f"{greeting}, {name}!"
 
 
 def task1_default_args():
-    # TODO: print greet("Asha"), greet("Asha", "Hi"), greet(greeting="Hey", name="Asha")
+    # print greet("Asha"), greet("Asha", "Hi"), greet(greeting="Hey", name="Asha")
+    print(greet("Asha"))
+    print(greet("Asha", "Hi"))
+    print(greet(greeting="Hey", name="Asha"))
     # Expected: Hello, Asha! | Hi, Asha! | Hey, Asha!
-    pass
 
 
 def divide(a, b):
-    # TODO: return (quotient, remainder)
-    pass
+    # return (quotient, remainder)
+    return a // b, a % b
 
 
 def task2_return_many():
-    # TODO: q, r = divide(17, 5) -> print q, r
+    # q, r = divide(17, 5) -> print q, r
+    q, r = divide(17, 5)
+    print(q, r)
     # Expected: 3 2
-    pass
 
 
 def total(*nums):
-    # TODO: return sum of all values
-    pass
+    # return sum of all values
+    return sum(nums)
 
 
 def task3_args():
-    # TODO: print total(), total(1, 2, 3), total(*[4, 5, 6])
+    # print total(), total(1, 2, 3), total(*[4, 5, 6])
+    print(total())
+    print(total(1, 2, 3))
+    print(total(*[4, 5, 6]))
     # Expected: 0 6 15
-    pass
 
 
 def show(**opts):
-    # TODO: print each "key=value"
-    pass
+    # print each "key=value"
+    for key, value in opts.items():
+        print(f"{key}={value}")
 
 
 def task4_kwargs():
-    # TODO: show(a=1, b=2) and show(**{"c": 3})
-    pass
+    # show(a=1, b=2) and show(**{"c": 3})
+    show(a=1, b=2)
+    show(**{"c": 3})
 
 
 # ---------- Deeper problems ----------
 
 def area(*dims):
-    # TODO: 1 value  -> circle  (3.14159 * r * r)
+    #       1 value  -> circle  (3.14159 * r * r)
     #       2 values -> rectangle (w * h)
     #       3 values -> triangle by Heron: s=(a+b+c)/2; sqrt(s(s-a)(s-b)(s-c))
     #       otherwise -> raise ValueError("need 1, 2 or 3 dimensions")
-    pass
+    if len(dims) == 1:
+        r = dims[0]
+        return 3.14159 * r * r
+    
+    elif len(dims) == 2:
+        w, h = dims
+        return w * h
+    elif len(dims) == 3:
+        a, b, c = dims
+        s = (a + b + c) / 2
+        return math.sqrt(s * (s-a) * (s-b) * (s-c))
+
+    else:
+        raise ValueError("need 1, 2 or 3 dimensions")
 
 
 def task5_area():
-    # TODO: print area(2), area(3, 4), area(3, 4, 5); catch ValueError for area()
+    # print area(2), area(3, 4), area(3, 4, 5); catch ValueError for area()
+    print(area(2))
+    print(area(3, 4))
+    print(area(3, 4, 5))
+    try:
+        area()
+    except ValueError as e:
+        print(e)
+
     # Expected approx: 12.56636 | 12 | 6.0 | error message
-    pass
 
 
 def connect(host, port=80, *, secure=False, timeout=30):
-    # TODO: return f"{host}:{port} secure={secure} timeout={timeout}"
-    pass
+    # return f"{host}:{port} secure={secure} timeout={timeout}"
+    return f"{host}:{port} secure={secure} timeout={timeout}"
 
 
 def task6_keyword_only():
-    # TODO: print connect("h", 443, secure=True)
-    # TODO: try connect("h", 443, True) in try/except TypeError and print the message
-    pass
+    # print connect("h", 443, secure=True)
+    print(connect("h", 443, secure=True))
+    # try connect("h", 443, True) in try/except TypeError and print the message
+    try:
+        connect("h", 443, True)
+    except TypeError as e:
+        print(e)
 
 
 def add_item_buggy(item, bucket=[]):
@@ -81,29 +111,48 @@ def add_item_buggy(item, bucket=[]):
 
 
 def add_item_fixed(item, bucket=None):
-    # TODO: fix using None default; create a new list when bucket is None
-    pass
+    # fix using None default; create a new list when bucket is None
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
 
 
 def task7_mutable_default():
-    # TODO: call add_item_buggy("a"), ("b"), ("c") and print each result -> see the bug
-    # TODO: do the same with add_item_fixed -> each result should be a fresh list
+    # call add_item_buggy("a"), ("b"), ("c") and print each result -> see the bug
+    a = add_item_buggy("a")
+    print(a)
+    b = add_item_buggy("b")
+    print(b)
+    c = add_item_buggy("c")
+    print(c)
+    # do the same with add_item_fixed -> each result should be a fresh list
     # Expected fixed: ["a"] ["b"] ["c"]
-    pass
+    a1 = add_item_fixed("a")
+    print(a1)
+    b1 = add_item_fixed("b")
+    print(b1)
+    c1 = add_item_fixed("c")
+    print(c1)
 
 
 def build_url(base, *path, **query):
-    # TODO: build_url("http://x.com", "api", "users", page=2, sort="name")
+    # build_url("http://x.com", "api", "users", page=2, sort="name")
     #       -> "http://x.com/api/users?page=2&sort=name"
     #       build_url("http://x.com") -> "http://x.com"
+    url = "/".join([base.rstrip("/"), *path])
+    if query:
+        url += "?"
+        url += "&".join(f"{k}={v}" for k, v in query.items())
+    return url
     # Hint: "/".join([base, *path]) and "&".join(f"{k}={v}" for k, v in query.items())
-    pass
 
 
 def task8_build_url():
-    # TODO: print build_url("http://x.com", "api", "users", page=2, sort="name")
-    # TODO: print build_url("http://x.com")
-    pass
+    # print build_url("http://x.com", "api", "users", page=2, sort="name")
+    print(build_url("http://x.com/", "api", "users", page=2, sort="name"))
+    # print build_url("http://x.com")
+    print(build_url("http://x.com"))
 
 
 if __name__ == "__main__":
