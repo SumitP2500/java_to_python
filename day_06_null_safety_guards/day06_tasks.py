@@ -13,7 +13,7 @@ def task1_none_checks():
         is_none = val is None
         is_truthy = bool(val)
         is_non_blank = not is_none and val.strip() != ""
-        print(f"{repr(val)}, IsNone:{is_none}, IsTruthty: {is_truthy}, IsNonBlank: {is_non_blank}")
+        print(f"{repr(val)}, IsNone:{is_none}, IsTruthy: {is_truthy}, IsNonBlank: {is_non_blank}")
 
 
 def task2_truthiness():

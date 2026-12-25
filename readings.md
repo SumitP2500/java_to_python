@@ -220,6 +220,17 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - No `NullPointerException`; you get `AttributeError: 'NoneType' ...` or `TypeError`
 - `Objects.requireNonNull(x)` → `if x is None: raise ValueError(...)`
 
+**Task learnings**
+- Print values with `repr`: `f"{val!r}"` shows `None` / `''` / `'   '` clearly; combine with width: `f"{v!r:>6}"`
+- Find first match or `None`: `next((u for u in users if u["id"] == uid), None)` (the 2nd arg of `next` is the default, replaces `findFirst().orElse(null)`)
+- A bare `return` (or no return) gives `None`; write `return None` when "no result" is intentional
+- No `else` needed after `return`/`raise`: guard clause, then the normal path
+- Chained `.get()` calls break on a `None` in the middle: check each level (guard clauses) or walk a path in a loop
+- `get_path` pattern: for each key → `if not isinstance(current, dict): return default`; `if key not in current: return default`; `current = current[key]`. Using `in` (not truthiness) keeps stored `0` / `False` / `""`
+- `create_account`: check `None` first, then range (`age < 0`), or `None < 0` raises `TypeError`
+- Bad value → `ValueError`; wrong type → `TypeError`
+- Walrus: `if (v := d.get("key")) is not None:`; the parentheses around `:=` are required when it is part of a larger expression
+
 ---
 
 ## Day 07 — Strings & Formatting
