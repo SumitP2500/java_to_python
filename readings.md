@@ -348,6 +348,21 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - `eq=True` without `frozen=True` → unhashable (no set/dict-key use)
 - Not immutable by default (unlike Java `record`)
 
+**Task learnings**
+- `==` compares field values (generated `__eq__`); `is` compares identity: two `Point(1, 2)` are `==` but not `is`
+- `frozen=True` → assigning raises `FrozenInstanceError` (import it from `dataclasses`); catch it and print `type(e).__name__`
+- Defaults go last: `role: str = "guest"` after `name: str`
+- `items: list = []` raises `ValueError` when the class is defined; to test it, define the class inside `try/except ValueError`
+- `field(default_factory=list)` takes the callable (`list`, not `list()`); each instance gets its own list
+- `__post_init__` = Java compact constructor: validate and compute derived fields; `total: float = field(init=False)` keeps it out of the constructor
+- `field(init=False)` only removes the constructor argument; the field is still in `repr` and `==` (switches: `init`, `repr`, `compare`)
+- `field(compare=False)` excludes a field from `==` **and from sorting** (`order=True`): the field is ignored when comparing, so two objects that differ only in that field are equal and keep their original order when sorted. Without it, the field breaks ties (e.g. `W(1, "b")` sorts after `W(1, "a")`)
+- Field names are the `repr` output: a typo like `unit_place` shows as `Order(qty=3, unit_place=2.5, ...)`, so check names against the expected output
+- `order=True` compares fields in declaration order (`Comparable`); `sorted(list_of_versions)` just works
+- `replace(obj, minor=5)` returns a modified copy (`withMinor`); the original is unchanged
+- `frozen=True` makes it hashable, so `{Version(1, 0), Version(1, 0)}` has size 1
+- `field(default="x", repr=False)` hides a field from `print` only; `asdict(p)` still includes it and recurses into nested dataclasses; `json.dumps(asdict(p))` serialises it
+
 
 ---
 

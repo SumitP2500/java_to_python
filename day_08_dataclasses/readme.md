@@ -7,7 +7,8 @@ Replace Java POJOs, Lombok `@Data`, and records with `@dataclass` — auto `__in
 
 | File | Purpose |
 | :--- | :--- |
-| `day08_tasks.py` | Starter stubs for all tasks below. Fill each `TODO`. |
+| `day08_tasks.py` | Solutions for all tasks below (1–8). |
+| `practice.py` | Scratch file for extra experiments with dataclasses. |
 
 ## Java-to-Python Mapping
 
