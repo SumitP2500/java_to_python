@@ -24,19 +24,19 @@ java_to_python/
 
 ## Progress Tracker
 
-**Current day:** 07 (next up) &nbsp;|&nbsp; **Completed:** 6 / 30
+**Current day:** 08 (next up) &nbsp;|&nbsp; **Completed:** 7 / 30
 
 _Update this table when a day's tasks run correctly and are pushed. Status icon sits after the day number: ✅ Done, 🔄 In progress/Next, ⬜ Todo._
 
 | Week 1 (Days 1–7) | Week 2 (Days 8–14) | Week 3 (Days 15–21) | Week 4 (Days 22–30) |
 | :--- | :--- | :--- | :--- |
-| 01 ✅ `conditions_loops` | 08 ⬜ `dataclasses` | 15 ⬜ `generators_itertools` | 22 ⬜ `env_pyproject` |
+| 01 ✅ `conditions_loops` | 08 🔄 `dataclasses` | 15 ⬜ `generators_itertools` | 22 ⬜ `env_pyproject` |
 | 02 ✅ `dicts_comprehensions` | 09 ⬜ `enums_match` | 16 ⬜ `yield_iterators` | 23 ⬜ `pytest_basics` |
 | 03 ✅ `sets_math` | 10 ⬜ `protocols_abc` | 17 ⬜ `decorators` | 24 ⬜ `logging` |
 | 04 ✅ `tuples_unpacking` | 11 ⬜ `inheritance_mro` | 18 ⬜ `generics_typing` | 25 ⬜ `sorting_heaps` |
 | 05 ✅ `functions_args` | 12 ⬜ `exceptions` | 19 ⬜ `modules_packages` | 26 ⬜ `copy_mutability` |
 | 06 ✅ `null_safety_guards` | 13 ⬜ `context_managers` | 20 ⬜ `files_pathlib` | 27 ⬜ `thread_process_pools` |
-| 07 🔄 `strings_formatting` | 14 ⬜ `dunder_methods` | 21 ⬜ `cli_mini_project` | 28 ⬜ `asyncio_basics` |
+| 07 ✅ `strings_formatting` | 14 ⬜ `dunder_methods` | 21 ⬜ `cli_mini_project` | 28 ⬜ `asyncio_basics` |
 | | | | 29 ⬜ `lint_typecheck` |
 | | | | 30 ⬜ `final_refactor` |
 
@@ -52,7 +52,7 @@ _Update this table when a day's tasks run correctly and are pushed. Status icon 
 | **04** | [`day_04_tuples_unpacking`](day_04_tuples_unpacking/readme.md) | `Pair`, `Map.Entry`, indexed loops | `tuple`, multiple assignment, `enumerate()`, `zip()` | Pair parallel lists and unpack nested tuple records |
 | **05** | [`day_05_functions_args`](day_05_functions_args/readme.md) | Method overloading, varargs (`T...`) | Default args, keyword args, `*args`, `**kwargs` | Refactor 3 overloaded Java helper methods into 1 Python function |
 | **06** | [`day_06_null_safety_guards`](day_06_null_safety_guards/readme.md) | `Optional<T>`, `Objects.requireNonNull()` | `None`, `T | None`, truthiness, walrus operator (`:=`) | Rewrite nested null-check chains using guard clauses |
-| **07** | `day_07_strings_formatting` | `String.format()`, `StringBuilder`, `.substring()` | f-strings, slicing `[start:stop:step]`, `"".join()`, `.split()` | Build a clean log/CSV line parser and formatter |
+| **07** | [`day_07_strings_formatting`](day_07_strings_formatting/readme.md) | `String.format()`, `StringBuilder`, `.substring()` | f-strings, slicing `[start:stop:step]`, `"".join()`, `.split()` | Build a clean log/CSV line parser and formatter |
 
 ---
 

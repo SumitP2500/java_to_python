@@ -2,6 +2,48 @@
 
 Short, day-wise notes. File details live in each day's `readme.md`.
 
+## Index
+
+**Phase 1: Syntax, Collections & Functions**
+- [Day 01 — Conditions & Loops](#day-01--conditions--loops)
+- [Day 02 — Dicts & Comprehensions](#day-02--dicts--comprehensions)
+- [Day 03 — Sets](#day-03--sets)
+- [Day 04 — Tuples & Unpacking](#day-04--tuples--unpacking)
+- [Day 05 — Functions & Arguments](#day-05--functions--arguments)
+- [Day 06 — None & Null Safety](#day-06--none--null-safety)
+- [Day 07 — Strings & Formatting](#day-07--strings--formatting)
+
+**Phase 2: OOP, Data Models & Error Handling**
+- [Day 08 — Dataclasses](#day-08--dataclasses)
+- [Day 09 — Enums & match](#day-09--enums--match)
+- [Day 10 — Protocols & ABCs](#day-10--protocols--abcs)
+- [Day 11 — Inheritance & MRO](#day-11--inheritance--mro)
+- [Day 12 — Exceptions](#day-12--exceptions)
+- [Day 13 — Context Managers](#day-13--context-managers)
+- [Day 14 — Dunder Methods](#day-14--dunder-methods)
+
+**Phase 3: Functional Idioms, Typing & Modules**
+- [Day 15 — Generator Expressions & itertools](#day-15--generator-expressions--itertools)
+- [Day 16 — `yield` & Iterators](#day-16--yield--iterators)
+- [Day 17 — Decorators](#day-17--decorators)
+- [Day 18 — Generics & Typing](#day-18--generics--typing)
+- [Day 19 — Modules & Packages](#day-19--modules--packages)
+- [Day 20 — Files, pathlib, JSON & CSV](#day-20--files-pathlib-json--csv)
+- [Day 21 — CLI Mini Project (argparse)](#day-21--cli-mini-project-argparse)
+
+**Phase 4: Tooling, Testing & Concurrency Basics**
+- [Day 22 — Virtual Environments & pyproject.toml](#day-22--virtual-environments--pyprojecttoml)
+- [Day 23 — pytest Basics](#day-23--pytest-basics)
+- [Day 24 — Logging](#day-24--logging)
+- [Day 25 — Sorting & Heaps](#day-25--sorting--heaps)
+- [Day 26 — Copy & Mutability](#day-26--copy--mutability)
+- [Day 27 — Thread & Process Pools](#day-27--thread--process-pools)
+- [Day 28 — asyncio Basics](#day-28--asyncio-basics)
+- [Day 29 — Lint & Type-Check](#day-29--lint--type-check)
+- [Day 30 — Final Refactor (Java → Python)](#day-30--final-refactor-java--python)
+
+---
+
 ## Day 01 — Conditions & Loops
 
 **Conditions**
@@ -264,6 +306,21 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - Compare with `==` (value), not reference
 - `"5" + 5` raises `TypeError` → use f-string or `str()`
 - No `char` type: a char is a 1-length string; iterate with `for ch in s`
+
+**Task learnings**
+- Slice step: `s[::2]` every 2nd, `s[::-1]` reversed; step `0` raises `ValueError`; with a negative step, `start` must be greater than `stop` (`s[2:8:-1]` is `''`)
+- Time from an ISO timestamp: `ts[-8:]` (from the end) or `ts[11:]` (from the front); both assume fixed widths
+- `print(a, b, sep=" | ")` joins values without building an f-string
+- Format spec order: `{value:<align><width>,.<precision><type>}`, e.g. `{price:>10,.2f}`; use different quote types inside `f"{'x':>5}"`
+- Drop empty items: `[p for p in s.split(",") if p]` (empty string is falsy)
+- Log line parser: `date, time, level, rest = line.split(" ", 3)` then `module, _, message = rest.partition(":")`; `partition` splits at the first `:` only, so the message can contain `:`
+- Remove brackets/quotes by content, not position: `level.strip("[]")`, `city.strip('"')` (not `[1:6]` / `[1:5]`, which break on other lengths)
+- CSV line: `cols = [c.strip() for c in line.split(",")]`, then strip whitespace first and quotes second; unpack into names (`id_, name, city, amount = ...`) to avoid index slips like `cols[3]` for `cols[2]`
+- Return a `list` when a list is expected (`return a, b` gives a tuple); never return `print` instead of a value
+- Table: `f"{name:<10}{qty:>5}{price:>10.2f}"`; use `''` with a width to pad an empty column: `f"{'TOTAL':<10}{'':>5}{total:>10.2f}"`; use `r['key']` for required keys (`.get()` returns `None`, which breaks `:>10.2f`)
+- Palindrome: `cleaned = "".join(ch.lower() for ch in s if ch.isalnum())`, then `cleaned == cleaned[::-1]`
+- Ternary: `s[:n-3] + "..." if len(s) > n else s`; the `...` counts towards `n`; `n < 3` makes `n-3` negative and gives odd results
+- snake to camel: `first, *rest = s.split("_")`, then `first + "".join(w.capitalize() for w in rest)`
 
 ---
 
