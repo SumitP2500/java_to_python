@@ -7,7 +7,7 @@ Replace Java `enum` and `switch` with Python `Enum` and structural pattern match
 
 | File | Purpose |
 | :--- | :--- |
-| `day09_tasks.py` | Starter stubs for all tasks below. Fill each `TODO`. |
+| `day09_tasks.py` | Solutions for all tasks below (1–8). |
 
 ## Java-to-Python Mapping
 

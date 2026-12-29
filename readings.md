@@ -386,6 +386,20 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - `StrEnum` needs 3.11+; on 3.10 use `class C(str, Enum)`
 - `match` is statement-level (not an expression) — use `return` inside cases
 
+**Task learnings**
+- `print(Color.RED)` shows `Color.RED`; `.name` is `RED`, `.value` is `1`
+- `Color(9)` raises `ValueError` (lookup by value); `Color["X"]` raises `KeyError` (lookup by name); catch and print `type(e).__name__`
+- Tuple value + `__init__(self, label, ml)` receives the tuple unpacked; `min((s for s in Size if s.ml >= 300), key=lambda s: s.ml)` picks the smallest match
+- `match self` inside an enum method needs dotted cases (`case Op.ADD:`); a bare `ADD` would capture and always match
+- `Op("-")` looks up by value, `Op["ADD"]` by name
+- `["pick", *items]` matches one or more elements, so `"pick"` alone gives `pick 0 items`; `["go", d]` needs exactly two, so `"go"` falls to `_`
+- `case Circle(r=0)` (keyword) must come before `case Circle(r)`; first match wins
+- Positional class patterns work because `@dataclass` generates `__match_args__`
+- A guard (`if w == h`) is checked after the pattern matches; if it fails, matching continues with the next `case`
+- A non-matching type (`"abc"`) falls through to `case _:`
+- `" | ".join(...)` needs strings: `describe`/`command` must return `str` (`" | ".join([5, 3, 2])` raises `TypeError`)
+- A generator expression inside `join` avoids building a temporary list
+
 
 ---
 
