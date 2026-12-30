@@ -428,6 +428,17 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - Runtime `isinstance` on a Protocol checks method names only, not signatures
 - No `interface` keyword; multiple ABCs can be inherited
 
+**Task learnings**
+- Duck typing needs no shared base: `for x in (Duck(), Robot()): x.quack()`
+- `Shape()` raises `TypeError` ("Can't instantiate abstract class ...") only when instantiated, not when the class is defined
+- Abstract property can be satisfied by a `@property` or a plain class attribute (`name = "square"`)
+- A Protocol needs no inheritance: `English` just has `greet()`. Subclassing the Protocol explicitly (`class Spanish(Greeter)`) also works, but it defeats the point of structural typing
+- `isinstance(42, Closeable)` is `False`, `isinstance(Res("x"), Closeable)` is `True`; without `@runtime_checkable` it raises `TypeError`
+- Template method: concrete `export_named()` in the ABC calls the abstract `export()` and reads the class attribute `name`
+- Decorator pattern: `AuditedRepo(Repository)` wraps any `Repository` (logs, then delegates) and can be used wherever one is expected
+- A subclass that overrides `__init__` and `save` but not `get` still raises `TypeError` on instantiation (the abstract set is not empty)
+- A concrete method in the ABC (`get_or_default`) is inherited by every subclass, including the wrapper
+
 
 ---
 

@@ -7,7 +7,7 @@ Replace Java `interface` and `abstract class` with duck typing, `typing.Protocol
 
 | File | Purpose |
 | :--- | :--- |
-| `day10_tasks.py` | Starter stubs for all tasks below. Fill each `TODO`. |
+| `day10_tasks.py` | Solutions for all tasks below (1–8). |
 
 ## Java-to-Python Mapping
 
