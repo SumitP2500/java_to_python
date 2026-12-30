@@ -1,85 +1,116 @@
 """Day 10 tasks - Protocols & ABCs. Fill in each TODO, then run:
     python day_10_protocols_abc/day10_tasks.py
 """
+
 import json
 from abc import ABC, abstractmethod
 from typing import Protocol, runtime_checkable
 
-
 # ---------- Warm-ups ----------
 
 class Duck:
-    # TODO: def quack(self): return "Quack!"
-    pass
+    def quack(self) -> str:
+        return "Quack!"
+    # def quack(self): return "Quack!"
+
 
 
 class Robot:
-    # TODO: def quack(self): return "Beep quack"
-    pass
+    def quack(self) -> str:
+        return "Beep quack"
+    # def quack(self): return "Beep quack"
 
 
 def task1_duck_typing():
-    # TODO: for x in (Duck(), Robot()): print(x.quack())
+    # for x in (Duck(), Robot()): print(x.quack())
     # Expected: Quack! | Beep quack
-    pass
+    for x in (Duck(), Robot()):
+        print(x.quack())
 
 
 class Shape(ABC):
-    # TODO: @abstractmethod def area(self)
-    pass
-
+    # @abstractmethod def area(self)
+    @abstractmethod
+    def area(self):
+        pass
 
 class Square(Shape):
-    # TODO: __init__(self, n) and area() -> n * n
-    pass
+    # _init__(self, n) and area() -> n * n
+    def __init__(self, n: int):
+        self.n = n
+    
+    def area(self):
+        return self.n * self.n
 
 
 def task2_abc_basics():
-    # TODO: try Shape() except TypeError -> print "TypeError"; then print(Square(3).area())
+    # try Shape() except TypeError -> print "TypeError"; then print(Square(3).area())
     # Expected: TypeError | 9
-    pass
-
+    try:
+        Shape()
+    except TypeError as e:
+        print("TypeError")
+    
+    print(Square(3).area())
+    
 
 class Named(ABC):
-    # TODO: abstract property `name` (@property + @abstractmethod), abstract area()
-    # TODO: concrete describe() -> f"{self.name} with area {self.area()}"
-    pass
+    # abstract property `name` (@property + @abstractmethod), abstract area()
+    # concrete describe() -> f"{self.name} with area {self.area()}"
+    @property
+    @abstractmethod
+    def name(self) -> str:
+        pass
+
+    @abstractmethod
+    def area(self) -> int:
+        pass
+
+    def describe(self) -> str:
+        return f"{self.name} with area {self.area()}"
 
 
 class NamedSquare(Named):
-    # TODO: name = "square" (class attribute), area() returns 9
-    pass
+    # name = "square" (class attribute), area() returns 9
+        @property
+        def name(self) -> str:
+            return "square"
+
+        def area(self) -> int: 
+            return 9
 
 
 def task3_abstract_property():
-    # TODO: print(NamedSquare().describe())
+    # print(NamedSquare().describe())
     # Expected: square with area 9
-    pass
+    print(NamedSquare().describe())
 
 
 class Greeter(Protocol):
     def greet(self) -> str: ...
 
 
-class English:
-    # TODO: greet() -> "Hello"
-    pass
+class English():
+    # greet() -> "Hello"
+    def greet(self) -> str:
+        return "Hello"
 
 
-class Spanish:
-    # TODO: greet() -> "Hola"
-    pass
+class Spanish(Greeter):
+    # greet() -> "Hola"
+    def greet(self) -> str:
+        return "Hola"
 
 
 def welcome(g: Greeter):
-    # TODO: return g.greet()
-    pass
+    # return g.greet()
+    return g.greet()
 
 
 def task4_protocol():
-    # TODO: print(welcome(English()), welcome(Spanish()))
+    # print(welcome(English()), welcome(Spanish()))
     # Expected: Hello Hola
-    pass
+    print(welcome(English()), welcome(Spanish()))
 
 
 # ---------- Deeper problems ----------
@@ -90,102 +121,184 @@ class Closeable(Protocol):
 
 
 class Res:
-    # TODO: __init__(self, name); close() prints f"closed {self.name}"
-    pass
+    # __init__(self, name); close() prints f"closed {self.name}"
+    def __init__(self, name) -> None:
+        self.name = name
+
+    def close(self) -> None:
+        print(f"closed {self.name}")
 
 
 def close_all(items):
-    # TODO: close every item with isinstance(item, Closeable); return how many were closed
-    pass
-
+    # close every item with isinstance(item, Closeable); return how many were closed
+    close = 0
+    for item in items:
+        if isinstance(item, Closeable):
+            item.close()
+            close += 1
+    return close
+        
 
 def task5_runtime_checkable():
-    # TODO: print(isinstance(42, Closeable), isinstance(Res("x"), Closeable))
-    # TODO: print(close_all([Res("a"), 42, Res("b"), "x"]))
+    # print(isinstance(42, Closeable), isinstance(Res("x"), Closeable))
+    # print(close_all([Res("a"), 42, Res("b"), "x"]))
     # Expected: False True | closed a | closed b | 2
-    pass
+    print(isinstance(42, Closeable), isinstance(Res("x"), Closeable))
+    print(close_all([Res("a"), 42, Res("b"), "x"]))
 
 
 class Exporter(ABC):
     name = ""
 
-    # TODO: abstract export(self, data) -> str
-    # TODO: concrete export_named(self, data) -> f"{self.name}: {self.export(data)}"
+    # abstract export(self, data) -> str
+    # concrete export_named(self, data) -> f"{self.name}: {self.export(data)}"
+
+    @abstractmethod
+    def export(self, data) -> str:
+        pass
+
+    def export_named(self, data) -> str:
+        return f"{self.name}: {self.export(data)}"
 
 
 class KvExporter(Exporter):
-    # TODO: name = "kv"; export -> "x=1;y=2" (join f"{k}={v}" with ";")
-    pass
+    # name = "kv"; export -> "x=1;y=2" (join f"{k}={v}" with ";")
+    name = "kv"
+
+    def export(self, data) -> str:
+        return ";".join((f"{k}={v}" for k, v in data.items()))
 
 
 class JsonExporter(Exporter):
-    # TODO: name = "json"; export -> json.dumps(data)
-    pass
+    # name = "json"; export -> json.dumps(data)
+    name = "json"
+
+    def export(self, data) -> str:
+        return json.dumps(data)
 
 
 def task6_exporters():
-    # TODO: for e in (KvExporter(), JsonExporter()): print(e.export_named({"x": 1, "y": 2}))
+    # for e in (KvExporter(), JsonExporter()): print(e.export_named({"x": 1, "y": 2}))
     # Expected: kv: x=1;y=2 | json: {"x": 1, "y": 2}
-    pass
+    for e in (KvExporter(), JsonExporter()): 
+        print(e.export_named({"x": 1, "y": 2}))
+
 
 
 class SupportsArea(Protocol):
     def area(self) -> float: ...
 
 
-class Circle:
-    # TODO: __init__(self, r); area() -> 3.14159 * r * r
-    pass
+class Circle(SupportsArea):
+    # __init__(self, r); area() -> 3.14159 * r * r
+    def __init__(self, r: int) -> None:
+        self.r = r
+
+    def area(self) -> float:
+        return 3.14159 * self.r * self.r
+
+class Rect(SupportsArea):
+    # __init__(self, w, h); area() -> w * h
+    def __init__(self, w: int, h: int) -> None:
+        self.w = w
+        self.h = h
+
+    def area(self) -> float:
+        return self.w * self.h
 
 
-class Rect:
-    # TODO: __init__(self, w, h); area() -> w * h
-    pass
-
-
-def total_area(shapes):
-    # TODO: return round(sum(s.area() for s in shapes), 5)
-    pass
+def total_area(shapes) -> float:
+    # return round(sum(s.area() for s in shapes), 5)
+    return round(sum(s.area() for s in shapes), 5)
 
 
 def task7_structural_typing():
-    # TODO: print(total_area([Circle(2), Rect(2, 3)]))
+    # print(total_area([Circle(2), Rect(2, 3)]))
     # Expected: 18.56636
-    pass
+    print(total_area([Circle(2), Rect(2, 3)]))
 
 
 class Repository(ABC):
-    # TODO: abstract save(self, k, v) and get(self, k)
-    # TODO: concrete get_or_default(self, k, default): try self.get(k) except KeyError -> default
-    pass
+    # abstract save(self, k, v) and get(self, k)
+    @abstractmethod
+    def save(self, k: str, v: int):
+        pass
 
+    @abstractmethod
+    def get(self, k: str) -> int:
+        pass
 
+    # concrete get_or_default(self, k, default): try self.get(k) except KeyError -> default
+    def get_or_default(self, k: str, default):
+        try:
+            v = self.get(k)
+            return v
+        except KeyError as e:
+            return default
+    
 class InMemoryRepo(Repository):
-    # TODO: dict-backed save/get (get raises KeyError for a missing key)
+
+    # dict-backed save/get (get raises KeyError for a missing key)
+
+    def __init__(self) -> None:
+        self.d: dict[str, int] = {}
+
+
+    def save(self, k: str, v: int):
+        self.d[k] = v
     pass
+
+    def get(self, k: str) -> int:
+        if k in self.d:
+            return self.d[k]
+        else: 
+            raise KeyError("Key not found")
 
 
 class AuditedRepo(Repository):
-    # TODO: __init__(self, inner): self.inner = inner; self.log = []
-    # TODO: save/get append "save <k>" / "get <k>" to self.log, then delegate to inner
-    pass
+    # __init__(self, inner): self.inner = inner; self.log = []
+    def __init__(self, inner) -> None:
+        self.inner = inner
+        self.log = []
+    
+    # save/get append "save <k>" / "get <k>" to self.log, then delegate to inner
+    def save(self, k: str, v: int):
+        self.log.append(f"save {k}")
+        return self.inner.save(k, v)
+    
+    def get(self, k: str) -> int:
+        self.log.append(f"get {k}")
+        return self.inner.get(k)
 
 
 class SaveOnlyRepo(Repository):
-    # TODO: implement save only (leave get abstract)
-    pass
+    # implement save only (leave get abstract)
+    def __init__(self) -> None:
+        pass
+    
+    
+    def save(self, k: str, v: int):
+        pass
 
 
 def task8_repository():
-    # TODO: r = AuditedRepo(InMemoryRepo()); r.save("a", 1)
-    # TODO: print(r.get("a"), r.get_or_default("z", 0), r.log)
+    # r = AuditedRepo(InMemoryRepo()); r.save("a", 1)
+    # print(r.get("a"), r.get_or_default("z", 0), r.log)
     # TODO: try SaveOnlyRepo() except TypeError -> print "TypeError"
     # Expected: 1 0 ['save a', 'get a', 'get z'] | TypeError
+    r = AuditedRepo(InMemoryRepo()); r.save("a", 1)
+    print(r.get("a"), r.get_or_default("z", 0), r.log)
+    try: 
+        SaveOnlyRepo() 
+    except TypeError as e: print("TypeError")
     pass
 
 
 if __name__ == "__main__":
     for task in (task1_duck_typing, task2_abc_basics, task3_abstract_property, task4_protocol,
                  task5_runtime_checkable, task6_exporters, task7_structural_typing, task8_repository):
-        print(f"--- {task.__name__} ---")
-        task()
+        try:
+            print(f"--- {task.__name__} ---")
+            task()
+        except Exception as e:
+            print(e)

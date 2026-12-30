@@ -20,6 +20,18 @@ java_to_python/
 └── day_30_final_refactor/
 ```
 
+## Pylance Type-Checking Mode
+
+Use the following Pylance mode as the roadmap progresses:
+
+| Days | Pylance mode |
+| :--- | :--- |
+| 1–17 | `basic` |
+| 18–28 | `standard` |
+| 29–30 | `strict` |
+
+At the start of Day 18, switch from `basic` to `standard`. At the start of Day 29, switch from `standard` to `strict`.
+
 ---
 
 ## Progress Tracker
