@@ -453,16 +453,28 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - `class D(B, C)`; lookup order = `D.__mro__` (C3: children first, base order kept)
 - `super()` = next class in the instance's MRO, not "the parent"
 - Diamond: `super()` in `B` can call `C`
+- `D.__mro__` is `D, B, C, A, object`; `D().hello()` is `D B C A`
+- `B().hello()` is `B A` because its instance MRO does not include `C`
 
 **Mixins**
 - Small classes adding behaviour (`JsonMixin`); list mixins first, real base last
 - Use `**kwargs` + `super().__init__(**kw)` so constructors chain cooperatively
+- `Product(JsonMixin, TaxMixin, Base)` has MRO `Product, JsonMixin, TaxMixin, Base, object`
+- Every constructor in the cooperative chain must accept and forward unconsumed keywords
+- `Named` and `Aged` can both receive the same `Person` keywords because each removes only its own argument
 
 **Java watch-outs**
 - Parent constructor is NOT auto-called
 - No `final` / `private` enforcement: `_x` = convention, `__x` = name-mangled
 - Prefer composition when the mixin needs lots of shared state
+- Every method is virtual: overriding `pay()` or `speak()` changes dispatch on every stored subtype
+- `isinstance(d, Animal)` and `issubclass(Dog, Animal)` check the inheritance relationship; `type(d) is Animal` requires exact type
 
+**Verified Day 11 outputs**
+- `Dog("Rex", "Lab").describe()` → `Rex the Lab`
+- `Product("pen", 100).price_with_tax()` → `118.0`
+- `Person(name="Asha", age=30)` → `Asha`, `30`
+- Payroll list → `[1000, 2500, 400.0]`; total → `3900.0`
 
 ---
 

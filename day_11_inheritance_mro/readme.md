@@ -7,7 +7,7 @@ Map Java single inheritance (`extends`, `super`, `@Override`) to Python, and und
 
 | File | Purpose |
 | :--- | :--- |
-| `day11_tasks.py` | Starter stubs for all tasks below. Fill each `TODO`. |
+| `day11_tasks.py` | Completed exercises for inheritance, `super()`, MRO, mixins, cooperative initialization, and polymorphism. |
 
 ## Java-to-Python Mapping
 
@@ -168,4 +168,5 @@ python day_11_inheritance_mro/day11_tasks.py
 
 ## Done When
 - All tasks run and print the expected values
+- `python day_11_inheritance_mro/day11_tasks.py` completes successfully
 - Commit message starts with `day11`

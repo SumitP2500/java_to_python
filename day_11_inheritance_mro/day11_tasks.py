@@ -7,82 +7,93 @@ import json
 # ---------- Warm-ups ----------
 
 class Animal:
-    # TODO: __init__(self, name); speak() -> "..."; describe() -> self.name
-    pass
+    # __init__(self, name); speak() -> "..."; describe() -> self.name
+    def __init__(self, name) -> None:
+        self.name = name
 
+    def speak(self) -> str: return "..."
+
+    def describe(self) -> str:
+        return self.name
 
 class Dog(Animal):
-    # TODO: __init__(self, name, breed) -> call super().__init__(name), store breed
-    # TODO: speak() -> "Woof"
-    # TODO: describe() -> f"{super().describe()} the {self.breed}"
-    pass
+    # __init__(self, name, breed) -> call super().__init__(name), store breed
+    def __init__(self, name, breed) -> None:
+        super().__init__(name)
+        self.breed = breed
+
+    # speak() -> "Woof"
+    def speak(self) -> str:
+        return "Woof"
+
+    def describe(self) -> str:
+        return f"{super().describe()} the {self.breed}"
+    # describe() -> f"{super().describe()} the {self.breed}"
 
 
 def task1_extends_super():
-    # TODO: print(Dog("Rex", "Lab").speak(), Animal("x").speak())
+    # print(Dog("Rex", "Lab").speak(), Animal("x").speak())
+    print(Dog("Rex", "Lab").speak(), Animal("x").speak())
     # Expected: Woof ...
-    pass
 
 
 def task2_isinstance():
-    # TODO: d = Dog("Rex", "Lab"); print(isinstance(d, Animal), issubclass(Dog, Animal), type(d) is Animal)
+    # d = Dog("Rex", "Lab"); print(isinstance(d, Animal), issubclass(Dog, Animal), type(d) is Animal)
+    d = Dog("Rex", "Lab"); print(isinstance(d, Animal), issubclass(Dog, Animal), type(d) is Animal)
     # Expected: True True False
-    pass
+
 
 
 def task3_super_method():
-    # TODO: print(Dog("Rex", "Lab").describe())
+    # print(Dog("Rex", "Lab").describe())
+    print(Dog("Rex", "Lab").describe())
     # Expected: Rex the Lab
-    pass
 
 
 class A:
-    def hello(self):
-        # TODO: return "A"
-        pass
+    def hello(self) -> str:
+        return "A"
 
 
 class B(A):
-    def hello(self):
-        # TODO: return "B " + super().hello()
-        pass
+    def hello(self) -> str:
+        # return "B " + super().hello()
+        return "B " + super().hello()
 
 
 class C(A):
-    def hello(self):
-        # TODO: return "C " + super().hello()
-        pass
+    def hello(self) -> str:
+        return "C " + super().hello()
 
 
 class D(B, C):
     def hello(self):
-        # TODO: return "D " + super().hello()
-        pass
+        return "D " + super().hello()
 
 
 def task4_mro():
-    # TODO: print([c.__name__ for c in D.__mro__])
+    print([c.__name__ for c in D.__mro__])
     # Expected: ['D', 'B', 'C', 'A', 'object']
-    pass
 
 
 # ---------- Deeper problems ----------
 
 def task5_diamond():
-    # TODO: print(D().hello()); print(B().hello())
+    print(D().hello()); print(B().hello())
     # Expected: D B C A | B A
-    pass
+
 
 
 class JsonMixin:
-    # TODO: to_json(self) -> json.dumps(self.__dict__)
-    pass
+    # to_json(self) -> json.dumps(self.__dict__)
+    def to_json(self): return json.dumps(self.__dict__)
 
 
 class TaxMixin:
     rate = 0.18
-
-    # TODO: price_with_tax(self) -> self.price * (1 + self.rate)
+    def price_with_tax(self):
+        return self.price * (1 + self.rate)
+    # price_with_tax(self) -> self.price * (1 + self.rate)
 
 
 class Base:
@@ -96,20 +107,27 @@ class Product(JsonMixin, TaxMixin, Base):
 
 
 def task6_mixins():
-    # TODO: p = Product("pen", 100); print(p.to_json()); print(p.price_with_tax())
-    # TODO: print([c.__name__ for c in Product.__mro__])
+    p = Product("pen", 100)
+    print(p.to_json())
+    print(p.price_with_tax())
+
+    print([c.__name__ for c in Product.__mro__])
     # Expected: {"name": "pen", "price": 100} | 118.0 | ['Product', 'JsonMixin', 'TaxMixin', 'Base', 'object']
-    pass
+
 
 
 class Named:
-    # TODO: __init__(self, name, **kw): super().__init__(**kw) then self.name = name
-    pass
+    # __init__(self, name, **kw): super().__init__(**kw) then self.name = name
+    def __init__(self, name, **kw) -> None:
+        super().__init__(**kw)
+        self.name = name
 
 
 class Aged:
-    # TODO: __init__(self, age, **kw): super().__init__(**kw) then self.age = age
-    pass
+    # __init__(self, age, **kw): super().__init__(**kw) then self.age = age
+    def __init__(self, age, **kw) -> None:
+        super().__init__(**kw)
+        self.age = age
 
 
 class Person(Named, Aged):
@@ -117,31 +135,45 @@ class Person(Named, Aged):
 
 
 def task7_cooperative_init():
-    # TODO: p = Person(name="Asha", age=30); print(p.name, p.age, [c.__name__ for c in Person.__mro__])
+    # p = Person(name="Asha", age=30); print(p.name, p.age, [c.__name__ for c in Person.__mro__])
+    p = Person(name="Asha", age=30)
+    print(p.name, p.age, [c.__name__ for c in Person.__mro__])
     # Expected: Asha 30 ['Person', 'Named', 'Aged', 'object']
-    pass
 
 
 class Employee:
-    # TODO: __init__(self, name, base); pay() -> self.base
-    pass
+    # __init__(self, name, base); pay() -> self.base
+    def __init__(self, name: str, base: int) -> None:
+        self.name = name
+        self.base = base
+
+    def pay(self) -> float:
+        return self.base
 
 
 class Manager(Employee):
-    # TODO: __init__(self, name, base, bonus) using super().__init__; pay() -> super().pay() + self.bonus
-    pass
+    # __init__(self, name, base, bonus) using super().__init__; pay() -> super().pay() + self.bonus
 
+    def __init__(self, name: str, base: int, bonus: int) -> None:
+        super().__init__(name, base)
+        self.bonus = bonus
+
+    def pay(self) -> float:
+        return super().pay() + self.bonus
 
 class Intern(Employee):
-    # TODO: pay() -> super().pay() * 0.5
-    pass
+    # pay() -> super().pay() * 0.5
+    def __init__(self, name: str, base: int) -> None:
+        super().__init__(name, base)
+
+    def pay(self) -> float:
+        return super().pay() * 0.5
 
 
 def task8_payroll():
-    # TODO: staff = [Employee("A", 1000), Manager("B", 2000, 500), Intern("C", 800)]
-    # TODO: print([e.pay() for e in staff]); print(sum(e.pay() for e in staff))
+    staff = [Employee("A", 1000), Manager("B", 2000, 500), Intern("C", 800)]
+    print([e.pay() for e in staff]); print(sum(e.pay() for e in staff))
     # Expected: [1000, 2500, 400.0] | 3900.0
-    pass
 
 
 if __name__ == "__main__":

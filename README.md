@@ -36,7 +36,7 @@ At the start of Day 18, switch from `basic` to `standard`. At the start of Day 2
 
 ## Progress Tracker
 
-**Current day:** 11 (next up) &nbsp;|&nbsp; **Completed:** 10 / 30
+**Current day:** 12 (next up) &nbsp;|&nbsp; **Completed:** 11 / 30
 
 _Update this table when a day's tasks run correctly and are pushed. Status icon sits after the day number: ✅ Done, 🔄 In progress/Next, ⬜ Todo._
 
@@ -45,8 +45,8 @@ _Update this table when a day's tasks run correctly and are pushed. Status icon 
 | 01 ✅ `conditions_loops` | 08 ✅ `dataclasses` | 15 ⬜ `generators_itertools` | 22 ⬜ `env_pyproject` |
 | 02 ✅ `dicts_comprehensions` | 09 ✅ `enums_match` | 16 ⬜ `yield_iterators` | 23 ⬜ `pytest_basics` |
 | 03 ✅ `sets_math` | 10 ✅ `protocols_abc` | 17 ⬜ `decorators` | 24 ⬜ `logging` |
-| 04 ✅ `tuples_unpacking` | 11 🔄 `inheritance_mro` | 18 ⬜ `generics_typing` | 25 ⬜ `sorting_heaps` |
-| 05 ✅ `functions_args` | 12 ⬜ `exceptions` | 19 ⬜ `modules_packages` | 26 ⬜ `copy_mutability` |
+| 04 ✅ `tuples_unpacking` | 11 ✅ `inheritance_mro` | 18 ⬜ `generics_typing` | 25 ⬜ `sorting_heaps` |
+| 05 ✅ `functions_args` | 12 🔄 `exceptions` | 19 ⬜ `modules_packages` | 26 ⬜ `copy_mutability` |
 | 06 ✅ `null_safety_guards` | 13 ⬜ `context_managers` | 20 ⬜ `files_pathlib` | 27 ⬜ `thread_process_pools` |
 | 07 ✅ `strings_formatting` | 14 ⬜ `dunder_methods` | 21 ⬜ `cli_mini_project` | 28 ⬜ `asyncio_basics` |
 | | | | 29 ⬜ `lint_typecheck` |
@@ -75,7 +75,7 @@ _Update this table when a day's tasks run correctly and are pushed. Status icon 
 | **08** | [`day_08_dataclasses`](day_08_dataclasses/readme.md) | POJOs, `record`, Lombok `@Data`/`@Builder` | `@dataclass`, `frozen=True`, `field(default_factory=...)` | Convert an immutable Java `record` + mutable DTO to dataclasses |
 | **09** | [`day_09_enums_match`](day_09_enums_match/readme.md) | `enum` with fields/methods, `switch` | `Enum`, `IntEnum`, `StrEnum`, structural `match`/`case` | Build an order/HTTP status enum with pattern matching |
 | **10** | [`day_10_protocols_abc`](day_10_protocols_abc/readme.md) | `interface`, `abstract class` | `typing.Protocol` (duck typing) vs. `abc.ABC` | Define a storage/notifier contract using `Protocol` |
-| **11** | `day_11_inheritance_mro` | `extends`, `super()`, composition | Single/multiple inheritance, `super()`, `.mro()` | Model a base service with mixin behavior and inspect MRO |
+| **11** | [`day_11_inheritance_mro`](day_11_inheritance_mro/readme.md) | `extends`, `super()`, composition | Single/multiple inheritance, `super()`, `.mro()` | Model a base service with mixin behavior and inspect MRO |
 | **12** | `day_12_exceptions` | Checked/unchecked `try/catch/finally` | `try/except/else/finally`, custom `Exception` subclasses | Build domain exceptions and clean `try/except/else` blocks |
 | **13** | `day_13_context_managers` | `AutoCloseable`, `try-with-resources` | `with` statement, `__enter__`/`__exit__`, `@contextmanager` | Write a custom timer/resource cleanup context manager |
 | **14** | `day_14_dunder_methods` | `equals()`, `hashCode()`, `Comparable`, `toString()` | `__eq__`, `__hash__`, `__lt__`, `__repr__`, `__str__` | Implement sortable, hashable value objects without dataclass |
