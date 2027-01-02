@@ -501,6 +501,14 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - Prefer EAFP (try it, catch) over check-first
 - Common mapping: `NumberFormatException` → `ValueError`, `ArithmeticException` → `ZeroDivisionError`, `NPE` → `AttributeError`/`TypeError`
 
+**Task learnings**
+- A custom exception can carry structured data such as `ValidationError.field` while its message comes from `Exception`.
+- Catch child exceptions before their shared parent; `else` runs only when no exception was raised, while `finally` always runs.
+- `raise ConfigError("bad port") from e` preserves the original `ValueError` in `__cause__`.
+- `__exit__` can suppress an exception by returning `True`; a contextmanager's `finally` still closes resources when its body fails.
+- A retry loop should make at most the requested attempts and use bare `raise` on the final failure to preserve the active exception traceback.
+- The verified retry counters report `flaky` succeeded on attempt 3 and `always_fail` was called twice.
+
 
 ---
 

@@ -7,7 +7,7 @@ Map Java `try/catch/finally`, checked/unchecked exceptions, and try-with-resourc
 
 | File | Purpose |
 | :--- | :--- |
-| `day12_tasks.py` | Starter stubs for all tasks below. Fill each `TODO`. |
+| `day12_tasks.py` | Completed exercises for exception handling, custom exception hierarchies, chaining, context managers, and retries. |
 
 ## Java-to-Python Mapping
 
@@ -174,6 +174,16 @@ for i in range(1, attempts + 1):
 - `ExceptionGroup` / `except*` are **3.11+** and only mentioned for reference; no task needs them.
 - Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
 
+## Task Learnings
+
+- `else` runs only after a `try` completes without an exception; `finally` runs either way.
+- Catch specific exception subclasses before their shared base class.
+- `raise ConfigError("bad port") from e` keeps the original `ValueError` in `__cause__`.
+- A context manager's `__exit__` return value controls suppression; `True` suppresses the matching exception.
+- A `@contextmanager` generator should put cleanup in `finally` so it runs if the body raises.
+- A retry loop must allow all `attempts`; bare `raise` on the last caught failure preserves the current exception and traceback.
+- The retry exercise's counters confirm `flaky` succeeds on its third call and `always_fail` is called twice.
+
 ## Run
 
 ```powershell
@@ -182,4 +192,5 @@ python day_12_exceptions/day12_tasks.py
 
 ## Done When
 - All tasks run and print the expected values
+- `python day_12_exceptions/day12_tasks.py` completes successfully
 - Commit message starts with `day12`
