@@ -530,6 +530,14 @@ Short, day-wise notes. File details live in each day's `readme.md`.
 - No `AutoCloseable` interface needed — any object with the two dunders works
 - Forgetting `return False`-style intent: returning `True` by accident hides bugs
 
+**Task learnings**
+- `with open(...)` closes the file on exit; `f.closed` is `False` inside the block and `True` after it.
+- `contextlib.suppress(X)` suppresses only exception `X`; statements after the raised exception in the block are skipped.
+- `__exit__` receives exception details, runs during unwinding, and returning `True` suppresses the exception.
+- `@contextmanager` cleanup belongs in `finally` around `yield`; multiple managers and `ExitStack` close in reverse entry order.
+- Use a normal `for` loop for side-effecting `ExitStack.enter_context()` calls; an unused comprehension builds an unnecessary list.
+- When temporarily redirecting `sys.stdout`, restore the original stream in `finally`.
+
 
 ---
 

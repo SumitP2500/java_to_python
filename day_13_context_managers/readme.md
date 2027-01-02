@@ -7,7 +7,7 @@ Replace Java's try-with-resources and try/finally cleanup with `with`, `__enter_
 
 | File | Purpose |
 | :--- | :--- |
-| `day13_tasks.py` | Starter stubs for all tasks below. Fill each `TODO`. |
+| `day13_tasks.py` | Completed exercises for `with`, class-based and generator context managers, cleanup order, and stdout capture. |
 
 ## Java-to-Python Mapping
 
@@ -106,8 +106,8 @@ def __exit__(self, exc_type, exc, tb):
 
 ## Tasks
 
-1. **`with open`** — Write `"hello\nworld\n"` to `day13_tmp.txt`, read it back inside a `with`, print the lines without newlines, then print `f.closed`, then delete the file.
-   Expected: `['hello', 'world']`, `True`.
+1. **`with open`** — Write `"hello\nworld\n"` to `day13_tmp.txt`, read it back inside a `with`, print the lines without newlines, show that `f.closed` is `False` inside the block and `True` after it, then delete the file.
+   Expected: `['hello', 'world']`, `False` inside, `True` after.
 2. **Class-based manager** — `class Tag` with `__enter__` printing `enter` and `__exit__` printing `exit`. Run `with Tag(): print("inside")`.
    Expected: `enter`, `inside`, `exit`.
 3. **`@contextmanager`** — `banner(title)` prints `== title ==` before and `== end ==` after the body. Use `with banner("X"): print("body")`.
@@ -126,7 +126,19 @@ def __exit__(self, exc_type, exc, tb):
 ## Notes
 
 - Task 5 prints a timing *property* (`elapsed >= 0.1: True`), not the exact elapsed time.
+- Task 7 uses a regular `for` loop with `ExitStack.enter_context()` to enter a dynamic set of contexts; resources exit in reverse order.
+- Task 8 restores `sys.stdout` in `finally`, including if the body raises.
 - Java snippets in this readme assume Java 17+. Written and checked on Python 3.10.
+
+## Task Learnings
+
+- A `with` block exits its context manager on both normal completion and exceptions; file objects are closed when the block ends.
+- `__exit__` returning `True` suppresses the exception; returning `False` lets it propagate.
+- `contextlib.suppress(SomeError)` suppresses only the specified exception type.
+- Put generator-context-manager cleanup in `finally` around `yield` so cleanup runs if the body fails.
+- Multiple contexts and `ExitStack` unwind in last-in, first-out order.
+- Use a regular loop for side-effecting calls such as `ExitStack.enter_context()` rather than a discarded comprehension.
+- Swapping process-global `sys.stdout` should always be paired with restoration in `finally`.
 
 ## Run
 
@@ -136,4 +148,5 @@ python day_13_context_managers/day13_tasks.py
 
 ## Done When
 - All tasks run and print the expected values
+- `python day_13_context_managers/day13_tasks.py` completes successfully
 - Commit message starts with `day13`

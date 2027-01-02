@@ -12,99 +12,158 @@ from contextlib import contextmanager, suppress, ExitStack
 # ---------- Warm-ups ----------
 
 def task1_with_open():
-    # TODO: write "hello\nworld\n" to "day13_tmp.txt" using `with open(..., "w")`
-    # TODO: read it back in a `with`, print [line.rstrip("\n") for line in f]
-    # TODO: print f.closed after the block, then os.remove the file
+    # write "hello\nworld\n" to "day13_tmp.txt" using `with open(..., "w")`
+    # read it back in a `with`, print [line.rstrip("\n") for line in f]
+    # print f.closed after the block, then os.remove the file
     # Expected: ['hello', 'world'] | True
-    pass
+    with open("day13_tmp.txt", "w") as f:
+        f.write("hello\nworld\n")
+
+    with open("day13_tmp.txt", "r") as f:
+        print([l.rstrip("\n") for l in f])
+        print(f"Inside block f obj state : {f.closed}")
+
+    print(f"Outside block f obj state : {f.closed}")
+
+    os.remove("day13_tmp.txt")
 
 
 class Tag:
-    # TODO: __enter__ prints "enter" and returns self
-    # TODO: __exit__(self, exc_type, exc, tb) prints "exit" and returns False
-    pass
+    # __enter__ prints "enter" and returns self
+    # __exit__(self, exc_type, exc, tb) prints "exit" and returns False
+    def __enter__(self):
+        print("enter")
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        print("exit")
+        return False
 
 
 def task2_class_manager():
-    # TODO: with Tag(): print("inside")
+    # with Tag(): print("inside")
     # Expected: enter | inside | exit
-    pass
+    with Tag():
+        print("inside")
 
 
 @contextmanager
 def banner(title):
-    # TODO: print f"== {title} ==", yield inside try, print "== end ==" in finally
-    yield
+    # print f"== {title} ==", yield inside try, print "== end ==" in finally
+    print(f"== {title} ==")
+    try:
+        yield
+    finally:
+        print("== end ==")
 
 
 def task3_contextmanager():
-    # TODO: with banner("X"): print("body")
+    with banner("X"):
+        print("body")
     # Expected: == X == | body | == end ==
     pass
 
 
 def task4_suppress():
-    # TODO: with suppress(ZeroDivisionError): print "before"; 1 / 0; print "skipped"
-    # TODO: after the block print "done"
+    # with suppress(ZeroDivisionError): print "before"; 1 / 0; print "skipped"
+    # after the block print "done"
     # Expected: before | done
-    pass
+    with suppress(ZeroDivisionError):
+        print("before")
+        1 / 0
+        print("skipped")
 
+    print("done")
 
 # ---------- Deeper problems ----------
 
 class Timer:
-    # TODO: __enter__ records time.perf_counter() and returns self
-    # TODO: __exit__ stores self.elapsed = now - start, returns False
+    # __enter__ records time.perf_counter() and returns self
+    def __enter__(self):
+        self.start = time.perf_counter()
+        return self
+
+    # __exit__ stores self.elapsed = now - start, returns False
+    def __exit__(self, exc_type, exc, tb):
+        self.elapsed = time.perf_counter() - self.start
+        return False
     pass
 
 
 def task5_timer():
-    # TODO: with Timer() as t: time.sleep(0.12)
-    # TODO: print("elapsed >= 0.1:", t.elapsed >= 0.1)
+    with Timer() as t:
+        # print(t.start)
+        time.sleep(0.12)
+    print("elapsed >= 0.1:", t.elapsed >= 0.1)
     # Expected: elapsed >= 0.1: True
-    pass
 
 
 class Transaction:
-    # TODO: __enter__ prints "BEGIN"
-    # TODO: __exit__ prints "COMMIT" if exc_type is None else "ROLLBACK"; return False
-    pass
+    # __enter__ prints "BEGIN"
+    def __enter__(self):
+        print("BEGIN")
+        return self
+
+    # __exit__ prints "COMMIT" if exc_type is None else "ROLLBACK"; return False
+    def __exit__(self, exc_type, exc, tb):
+        print("COMMIT") if exc_type is None else print("ROLLBACK")
+        return False
 
 
 def task6_transaction():
-    # TODO: with Transaction(): print("insert row")
-    # TODO: try: with Transaction(): print("insert bad"); raise ValueError("boom")
-    #       except ValueError as e: print("caught:", e)
     # Expected: BEGIN | insert row | COMMIT | BEGIN | insert bad | ROLLBACK | caught: boom
-    pass
+
+    with Transaction(): print("insert row")
+    try:
+        with Transaction():
+            print("insert bad");
+            raise ValueError("boom")
+    except ValueError as e:
+        print("caught:", e)
 
 
 @contextmanager
 def res(name):
-    # TODO: print f"open {name}", yield name inside try, print f"close {name}" in finally
-    yield name
+    # print f"open {name}", yield name inside try, print f"close {name}" in finally
+    print(f"open {name}")
+    try:
+        yield name
+    finally:
+        print(f"close {name}")
 
 
 def task7_cleanup_order():
-    # TODO: (a) with res("A"), res("B"): print("work")
-    # TODO: (b) with ExitStack() as stack: enter_context(res(n)) for n in "X", "Y", "Z"; print("work")
     # Expected: open A | open B | work | close B | close A
     #           open X | open Y | open Z | work | close Z | close Y | close X
-    pass
 
+    with res("A"), res("B"):
+        print("work")
+
+    with ExitStack() as stack:
+        for n in ("X", "Y", "Z"):
+            stack.enter_context(res(n))
+        print("work")
 
 @contextmanager
 def capture():
-    # TODO: old = sys.stdout; buf = io.StringIO(); sys.stdout = buf
-    #       try: yield buf   finally: sys.stdout = old
-    yield None
+    old = sys.stdout;
+    buf = io.StringIO();
+    sys.stdout = buf
+    try:
+        yield buf
+    finally:
+        sys.stdout = old
+        # yield None
 
 
 def task8_capture_stdout():
-    # TODO: with capture() as buf: print("hi"); print("there")
-    # TODO: print(repr(buf.getvalue()))
     # Expected: 'hi\nthere\n'
-    pass
+
+    with capture() as buf:
+        print("hi");
+        print("there")
+
+    print(repr(buf.getvalue()))
 
 
 if __name__ == "__main__":
